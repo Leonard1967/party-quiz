@@ -4,7 +4,15 @@ A party-quiz engine for game nights and streams: the host screen runs in a brows
 beamer, and every player uses their phone as a buzzer. No app install, no account, no server —
 it is a static site, and the phones talk to the host browser directly over WebRTC.
 
-**Live demo:** https://leonard1967.github.io/partyquiz/ (UI text is German)
+**Live demo:** https://leonard1967.github.io/party-quiz/ (UI text is German)
+
+| Host screen: board mode | Phone buzzer |
+|---|---|
+| ![Board mode on the host screen](docs/screenshots/board.png) | <img src="docs/screenshots/phone.jpg" alt="Phone buzzer" width="220"> |
+
+| Quiz picker with room code and QR | Feud mode |
+|---|---|
+| ![Quiz picker](docs/screenshots/picker.png) | ![Feud mode](docs/screenshots/feud.png) |
 
 ## How to play
 
