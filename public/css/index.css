@@ -1,0 +1,64 @@
+/* Picker view (view 1) + room/broker bits shared with the game view. host.css is loaded first. */
+.picker {
+  display: grid; grid-template-columns: 1fr 560px; gap: 64px; height: 100vh; padding: 56px 72px;
+  background: radial-gradient(circle at 20% 10%, #1d2a5c 0%, #0a0f24 60%);
+}
+.picker .left { overflow-y: auto; padding-right: 12px; }
+.picker h1 {
+  margin: 0; font-size: 120px; font-weight: 900; letter-spacing: -2px; line-height: 1;
+  background: linear-gradient(90deg, #ffd34d, #ff6b6b 60%, #b46bff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.picker .sub { font-size: 36px; color: #9aa6d6; margin: 16px 0 32px; }
+.picker h2.section { font-size: 32px; color: #9aa6d6; font-weight: 600; margin: 44px 0 20px; }
+.quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 28px; }
+.quiz-grid:empty { display: none; }
+.quiz-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-align: left;
+  min-height: 190px; padding: 30px 34px; border-radius: 22px; color: inherit; font: inherit; cursor: pointer;
+  background: #18214a; border: 3px solid #2c3a7a; transition: transform .12s, border-color .12s;
+}
+.quiz-card:hover, .quiz-card:focus-visible { transform: scale(1.03); border-color: #ffd34d; outline: none; }
+.quiz-card.mode-feud { background: #3a1430; border-color: #6e2a5a; }
+.quiz-title { font-size: 42px; font-weight: 800; line-height: 1.15; }
+.quiz-mode { font-size: 26px; color: #ffd34d; font-weight: 600; }
+.mode-feud .quiz-mode { color: #ff8fb5; }
+.empty { font-size: 32px; color: #9aa6d6; margin: 0; }
+.private-row { display: flex; align-items: center; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+.folder-btn {
+  font-size: 28px; font-weight: 700; padding: 18px 30px; border-radius: 18px; cursor: pointer;
+  background: #22306b; border: 3px dashed #4a5cb0; color: #f2f4ff;
+}
+.folder-btn:hover { border-color: #ffd34d; }
+.private-hint { font-size: 26px; color: #ffd34d; }
+
+.picker .right {
+  display: flex; flex-direction: column; align-items: center; background: #121a3d;
+  border-radius: 28px; padding: 36px 40px; overflow: hidden;
+}
+.picker .right h2 { margin: 0 0 22px; font-size: 40px; text-align: center; }
+.picker .qr { width: 400px; height: 400px; padding: 14px; }
+.picker .phone-url { font-size: 20px; font-weight: 600; color: #9aa6d6; margin-top: 8px; word-break: break-all; text-align: center; }
+.picker h3 { margin: 26px 0 12px; font-size: 30px; align-self: flex-start; }
+.picker .players { justify-content: flex-start; align-self: stretch; overflow-y: auto; }
+.count { display: inline-block; min-width: 1.6em; padding: 0 10px; border-radius: 999px; background: #2bd47d; color: #062; text-align: center; }
+
+.room-line { margin-top: 22px; font-size: 34px; font-weight: 600; color: #c9d0f5; }
+.room-code { font-size: 64px; font-weight: 900; letter-spacing: 8px; color: #ffd34d; margin-left: 12px; vertical-align: middle; }
+.qr-box .room-code { font-size: 80px; }
+.qr-box .phone-url { font-size: 26px; font-weight: 600; color: #9aa6d6; margin-top: 6px; }
+.broker { margin-top: 10px; font-size: 22px; color: #9aa6d6; }
+.broker::before { content: "●"; margin-right: 8px; color: #888; }
+.broker[data-state="open"]::before { color: #2bd47d; }
+.broker[data-state="connecting"]::before { color: #ffd34d; }
+.broker[data-state="offline"], .broker[data-state="taken"] { color: #ff8a8a; }
+.broker[data-state="offline"]::before, .broker[data-state="taken"]::before { color: #e33; }
+.new-room { margin-top: 12px; font: inherit; font-size: 22px; font-weight: 700; padding: 10px 22px; border-radius: 12px; border: 0; background: #d62839; color: #fff; cursor: pointer; }
+
+.tb-room { font-size: 15px; color: #9aa6d6; display: flex; align-items: center; gap: 6px; margin-right: 6px; }
+.tb-room b { color: #ffd34d; letter-spacing: 2px; }
+.tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #888; }
+.tb-dot[data-state="open"] { background: #2bd47d; }
+.tb-dot[data-state="connecting"] { background: #ffd34d; }
+.tb-dot[data-state="offline"], .tb-dot[data-state="taken"] { background: #e33; }
+.load-error button { font: inherit; font-size: 24px; color: #ffd34d; background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }

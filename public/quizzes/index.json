@@ -1,0 +1,4 @@
+[
+  {"id": "demo-board", "title": "Demo: Allgemeinwissen", "mode": "board", "path": "quizzes/demo-board/"},
+  {"id": "demo-feud", "title": "Demo: Umfrage-Duell", "mode": "feud", "path": "quizzes/demo-feud/"}
+]

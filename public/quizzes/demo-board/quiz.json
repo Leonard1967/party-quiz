@@ -1,0 +1,73 @@
+{
+  "title": "Demo: Allgemeinwissen",
+  "mode": "board",
+  "theme": "jeopardy",
+  "teams": ["Team 1", "Team 2"],
+  "valuePrefix": "",
+  "wrong": 1,
+  "logo": null,
+  "boards": [
+    {
+      "name": "Board 1",
+      "categories": [
+        {
+          "name": "Rund ums Essen",
+          "questions": [
+            {"value": 100, "q": "Aus welcher Frucht wird Guacamole gemacht?", "a": "Avocado", "qImg": null, "aImg": null},
+            {"value": 200, "q": "Welches Land gilt als Heimat der Pizza Margherita?", "a": "Italien (Neapel)", "qImg": null, "aImg": null},
+            {"value": 300, "q": "Wie heißt der japanische Reiswein?", "a": "Sake", "qImg": null, "aImg": null},
+            {"value": 400, "q": "Welches Gewürz ist nach Gewicht das teuerste der Welt?", "a": "Safran", "qImg": null, "aImg": null},
+            {"value": 500, "q": "Aus welcher Pflanze wird Tequila hergestellt?", "a": "Blaue Agave", "qImg": null, "aImg": null}
+          ]
+        },
+        {
+          "name": "Weltraum",
+          "questions": [
+            {"value": 100, "q": "Welcher Planet ist der Sonne am nächsten?", "a": "Merkur", "qImg": null, "aImg": null},
+            {"value": 200, "q": "Wie heißt die Galaxie, in der wir leben?", "a": "Milchstraße", "qImg": null, "aImg": null},
+            {"value": 300, "q": "Welcher Planet ist für seine auffälligen Ringe bekannt?", "a": "Saturn", "qImg": null, "aImg": null},
+            {"value": 400, "q": "In welchem Jahr betrat der erste Mensch den Mond?", "a": "1969", "qImg": null, "aImg": null},
+            {"value": 500, "q": "Wie lange braucht das Licht ungefähr von der Sonne bis zur Erde?", "a": "Etwa 8 Minuten", "qImg": null, "aImg": null}
+          ]
+        },
+        {
+          "name": "Emoji-Rätsel: Filme",
+          "questions": [
+            {"value": 100, "q": "🦁👑", "a": "Der König der Löwen", "qImg": null, "aImg": null},
+            {"value": 200, "q": "🚢🧊💔", "a": "Titanic", "qImg": null, "aImg": null},
+            {"value": 300, "q": "🧙‍♂️💍🌋", "a": "Der Herr der Ringe", "qImg": null, "aImg": null},
+            {"value": 400, "q": "🦖🏝️🧬", "a": "Jurassic Park", "qImg": null, "aImg": null},
+            {"value": 500, "q": "👻🚫📞", "a": "Ghostbusters", "qImg": null, "aImg": null}
+          ]
+        },
+        {
+          "name": "Erdkunde",
+          "questions": [
+            {"value": 100, "q": "Wie heißt der längste Fluss Deutschlands, der nur durch Deutschland fließt?", "a": "Weser", "qImg": null, "aImg": null},
+            {"value": 200, "q": "Auf welchem Kontinent liegt die Wüste Atacama?", "a": "Südamerika", "qImg": null, "aImg": null},
+            {"value": 300, "q": "Wie viele Bundesländer hat Österreich?", "a": "Neun", "qImg": null, "aImg": null},
+            {"value": 400, "q": "Welches Land hat die meisten Zeitzonen (inklusive Überseegebiete)?", "a": "Frankreich", "qImg": null, "aImg": null},
+            {"value": 500, "q": "Wie heißt der höchste Berg Afrikas?", "a": "Kilimandscharo", "qImg": null, "aImg": null}
+          ]
+        },
+        {
+          "name": "Technik",
+          "questions": [
+            {"value": 100, "q": "Wofür steht die Abkürzung „WLAN“?", "a": "Wireless Local Area Network", "qImg": null, "aImg": null},
+            {"value": 200, "q": "Wie viele Bit hat ein Byte?", "a": "Acht", "qImg": null, "aImg": null},
+            {"value": 300, "q": "Welche Programmiersprache läuft in jedem Webbrowser?", "a": "JavaScript", "qImg": null, "aImg": null},
+            {"value": 400, "q": "Was bedeutet das „HTTP“ in Webadressen?", "a": "Hypertext Transfer Protocol", "qImg": null, "aImg": null},
+            {"value": 500, "q": "Welche Technik verbindet bei diesem Quiz die Handys direkt mit dem Host-Browser?", "a": "WebRTC (Peer-to-Peer)", "qImg": null, "aImg": null}
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Zahlen",
+    "q": "Wie viele Tasten hat ein klassisches Klavier?",
+    "a": "88 (52 weiße und 36 schwarze)",
+    "qImg": null,
+    "aImg": null
+  }
+}

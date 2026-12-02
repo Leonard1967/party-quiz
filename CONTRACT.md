@@ -1,0 +1,170 @@
+# PartyQuiz — contract
+
+Party-quiz engine: host screen in the PC browser (1920x1080 beamer/TV) + phone buzzers.
+Static site, no own server: `public/` is deployed as-is to GitHub Pages
+(`.github/workflows/pages.yml`, on push to `main` + manual dispatch). Phones talk peer-to-peer
+to the host browser over WebRTC (PeerJS, free public PeerJS cloud broker for signalling, no
+paid TURN). Plain browser JS (ES modules, no build step, no frameworks, no CDN at runtime —
+libraries are vendored in `public/vendor/`). All UI text is German; code, comments and file
+names are English.
+
+**All URLs are relative** (the site lives under a sub-path such as
+`https://<user>.github.io/partyquiz/`): no leading `/` in any href, src, fetch or import.
+
+## Layout
+
+```
+package.json               "start": "node tools/serve.mjs"; devDeps peerjs, qrcode-generator (vendored)
+tools/serve.mjs            tiny static server for local testing of public/ (port = argv[2], default 8080)
+public/index.html          host single-page app: view 1 quiz picker, view 2 game (shell + mode)
+public/phone.html          phone buzzer page (?room=CODE)
+public/js/shell.js         host app logic: picker, quiz loading, ctx, top bar, QR overlay, buzzer panel, banner
+public/js/buzzer-host.js   host side: PeerJS room + buzzer state machine
+public/js/buzzer-client.js phone side: PeerJS connection to the host (auto-reconnect)
+public/js/phone.js         phone UI
+public/js/players.js       player list rendering
+public/js/sound.js         WebAudio synth: ding(), wrong(), fanfare(), buzz()
+public/vendor/             peerjs.min.js, qrcode-generator.mjs (+ their LICENSE files)
+public/modes/board.js + board.css   mode "board" (Jeopardy and Quizduell)
+public/modes/feud.js  + feud.css    mode "feud" (Chat-Duell)
+public/quizzes/index.json  demo quizzes [{id, title, mode, path}], path = folder relative to public/ ("quizzes/demo-board/")
+public/quizzes/<id>/quiz.json  demo quiz; images in its img/
+quizzes/private/<id>/      private decks (gitignored, never in public/); loaded via the folder picker
+tools/                     one-off Python importers (venv at F:\PartyQuiz\.venv)
+```
+
+## Host app (`public/index.html`)
+
+- View 1 (picker): cards from `quizzes/index.json`, plus "Eigenes Quiz laden (Ordner)"
+  (`<input type=file webkitdirectory>`): every `quiz.json` in the chosen folder becomes a card
+  (exactly one → started at once); image paths are mapped to `blob:` URLs. The last private
+  quiz's title is kept in localStorage (`pq:lastPrivate`) so after a reload the picker says
+  "Ordner erneut wählen". Room code, QR code and broker status are shown here.
+- View 2 (game): shell + mounted mode. Switching quizzes never reloads the page, so phones stay
+  connected. A demo quiz is reflected in the hash (`#quiz=<id>`) and re-opened after a reload.
+  On a switch the shell removes the mode's document/window listeners, `ctx.buzzer.onState`
+  subscriptions and `modes/*.css` links, and gives the next mode a fresh `root`.
+
+## Buzzer transport (PeerJS / WebRTC)
+
+- Room: 4-letter code from `ACDEFHJKMNPRTUVWXY`; host PeerJS id `partyquiz-<CODE>`. The code is
+  kept in localStorage (`pq:room`), so a host reload reclaims it; on `unavailable-id` the host
+  retries every 2 s for 15 s, then offers "Neuer Code". Broker status on the host:
+  "Verbunden mit Server" / "Verbinde mit Server…" / "Keine Verbindung".
+- Phone URL: `<same base as the host page>/phone.html?room=CODE` (derived from `location`).
+  Without `room` the phone asks for the code.
+- Phone connects with `peer.connect("partyquiz-<CODE>", {reliable: true, serialization: "json"})`.
+  On any failure it tears down and reconnects with backoff (1 s … 5 s) and resends hello.
+- Heartbeat: phone sends `{type:"ping"}` every 2 s, host answers `{type:"pong"}`. The host closes
+  a connection silent for > 7 s (player → `connected:false`); the phone reconnects when the host
+  is silent for > 7 s.
+- The host browser runs the state machine (`buzzer-host.js`); host commands are applied locally,
+  phones' messages arrive over the DataConnection. Right after a connection opens the host sends
+  the current state (so phones can offer team names before hello).
+
+## Messages — all JSON `{type, ...}`
+
+Phone → host:
+- `{type:"hello", role:"phone", id, name}` — `id` is a random id the phone keeps in localStorage; `name` = chosen team/player name. A phone may send hello again to rename.
+- `{type:"buzz"}`
+
+Host commands (applied locally by the host page):
+- `{type:"arm"}` — status `armed`, buzz list cleared
+- `{type:"lock"}` — status `locked`, buzz list kept for display
+- `{type:"clear"}` — status `locked`, buzz list cleared
+- `{type:"next"}` — drop the first buzz; status `taken` if buzzes remain, else `armed` (the dropped player cannot buzz again until the next `arm`)
+- `{type:"teams", names:[...]}` — current team names, offered as quick picks on phones
+
+Host → every phone after any change (and right after the connection opens):
+```
+{type:"state", status:"locked"|"armed"|"taken",
+ buzzes:[{id, name, ms}],      // order of arrival; ms = time since the current first buzz (first = 0)
+ players:[{id, name, connected}],
+ teams:[...],
+ armId}                        // increments on every arm (lets phones tell a new arm from "next")
+```
+Buzz rules: ignored while `locked`; while `armed` the first buzz switches status to `taken`;
+while `taken` later buzzes are still recorded (to show the order); one buzz per phone per arm.
+Arrival time at the host (`performance.now()`) decides the order. Players persist by id across
+reconnects (as long as the host page is not reloaded).
+
+## Host ctx — what shell.js passes to a mode module
+
+Each mode module: `export function mount(root, quiz, ctx)`; `root` is an empty full-size element
+below the shell's thin top bar. The module renders everything inside `root` and loads its own CSS
+(`<link>` to its `<mode>.css`, relative, e.g. `new URL('./board.css', import.meta.url)`).
+
+```
+ctx.quizId                      string
+ctx.asset(path)                 -> URL for an image path from quiz.json (relative "quizzes/<id>/<path>"
+                                   for demo quizzes, blob: URL for folder-loaded ones; null stays null)
+ctx.load()                      -> saved state object or null (localStorage key "pq:<quizId>")
+ctx.save(state)                 persist mode state (scores, used fields, team names, ...)
+ctx.buzzer.arm() / lock() / clear() / next()
+ctx.buzzer.onState(cb)          cb(state) on every state (see above), also once immediately
+ctx.setTeams(names)             tell phones the current team names
+ctx.sound.ding() / wrong() / fanfare() / buzz()
+```
+The shell owns: top bar (quiz title, room code + broker dot, "Quiz wechseln" → picker view,
+"Handys verbinden" QR overlay, "Vollbild"), the buzzer panel (docked in the centre of the top bar, collapsed by default: status, first buzzer, buttons; expanded: buzz order
+with names and +ms, buttons Freigeben = arm, Sperren = lock, Nächster = next), the buzz banner
+(big name overlay ~2 s + buzz sound when the first buzz arrives). Shell keys: `F` fullscreen,
+`Q` QR overlay, `B` arm. Modes must not bind F, Q, B.
+
+## Quiz files
+
+Common fields: `title`, `mode`, `teams` (default team names). Image paths are relative to the
+quiz folder (`img/…`) or null. Text may contain `\n` (render with `white-space: pre-line`).
+
+### mode "board" (Jeopardy, Quizduell)
+```json
+{
+  "title": "Demo: Allgemeinwissen", "mode": "board", "theme": "jeopardy",
+  "teams": ["Team 1", "Team 2"],
+  "valuePrefix": "$",
+  "wrong": 1,
+  "logo": null,
+  "boards": [
+    {"name": "Board 1", "categories": [
+      {"name": "Rund ums Essen", "questions": [
+        {"value": 100, "q": "…", "a": "…", "qImg": null, "aImg": "img/b1-c1-100-a.png"}
+      ]}
+    ]}
+  ],
+  "final": {"category": "Zahlen", "q": "…", "a": "…", "qImg": null, "aImg": null}
+}
+```
+- `theme`: `"jeopardy"` (classic blue board, gold values) or `"quizduell"` (dark navy, red
+  category pills, blue value cells, `logo` image in the header).
+- `wrong`: share of the value subtracted for a wrong answer (Jeopardy 1, Quizduell 0.5).
+- `final` optional (Final Jeopardy: show category → host enters a wager per team → question →
+  answer → per team ✓/✗ adds/subtracts its wager).
+- Board flow: click a field → question view (field greys out on the board, buzzer auto-armed) →
+  "Antwort zeigen" (buzzer locked) → per-team buttons `+value` / `−value×wrong` → back to the
+  board. A used field can be reopened (click again) but stays grey. Team names editable in
+  place, "+ Team" adds a team (max 6), "Neues Spiel" resets after confirm(). Multiple boards
+  → tabs. State persists via ctx.save.
+
+### mode "feud" (Chat-Duell)
+```json
+{
+  "title": "Demo: Umfrage-Duell", "mode": "feud",
+  "teams": ["Team Rot", "Team Blau"],
+  "rounds": [
+    {"q": "Nenne etwas, das man auf eine Party mitbringt",
+     "answers": [{"text": "Getränke", "points": 38}]}
+  ],
+  "final": {"questions": [
+    {"q": "…", "answers": [{"text": "Blau", "points": 34, "estimated": false}]}
+  ]}
+}
+```
+- Exactly two teams. Rounds: answer cards (up to 8) revealed in any order (click or keys 1–8),
+  strike `X` key/button (max 3, big red X + wrong sound), round pot = sum of revealed points,
+  "Punkte an <Team>" gives the pot once per round, "Alle aufdecken", "Runde zurücksetzen",
+  round tabs + ArrowLeft/ArrowRight, `S` toggles a host cheat view showing all answers.
+- Finale (last tab): one player per team answers every question; host clicks a cell → picker
+  with the answer list (estimated ones marked "≈"), "Nicht in den Top-Antworten · 0", "Feld
+  leeren"; column sums; "Finale werten" adds both sums to the team scores once.
+- Buzzer: arming happens via the shell panel (face-off); the mode arms automatically when a
+  round tab is opened.

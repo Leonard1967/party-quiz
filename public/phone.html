@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f24">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>PartyQuiz Buzzer</title>
+  <link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+  <div id="conn" class="conn"><span class="dot"></span><span id="conn-text">Verbinde…</span></div>
+
+  <section id="step-room" class="step-name" hidden>
+    <h1>PartyQuiz</h1>
+    <p class="lead">Raum-Code vom Bildschirm eingeben</p>
+    <form id="room-form" class="name-form" autocomplete="off">
+      <input id="room-input" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" enterkeyhint="go" class="code-input">
+      <button type="submit">Los</button>
+    </form>
+  </section>
+
+  <section id="step-name" class="step-name" hidden>
+    <h1>PartyQuiz</h1>
+    <p class="lead">Wie heißt dein Team?</p>
+    <div id="team-picks" class="team-picks"></div>
+    <form id="name-form" class="name-form" autocomplete="off">
+      <input id="name-input" type="text" maxlength="30" placeholder="Eigener Name" enterkeyhint="go">
+      <button type="submit">Los</button>
+    </form>
+  </section>
+
+  <section id="step-buzz" class="step-buzz" hidden>
+    <div class="me"><span id="me-name"></span> · <a href="#" id="rename">Name ändern</a> · Raum <a href="#" id="change-room"></a></div>
+    <button id="buzz" class="buzz locked" type="button">
+      <span id="buzz-main" class="buzz-main">Warte auf Freigabe…</span>
+      <span id="buzz-sub" class="buzz-sub"></span>
+    </button>
+  </section>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="js/phone.js"></script>
+</body>
+</html>
