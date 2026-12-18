@@ -7,7 +7,7 @@ import qrcode from '../vendor/qrcode-generator.mjs';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (sel) => document.querySelectorAll(sel);
-const MODE_LABELS = { board: 'Jeopardy/Quizduell-Board', feud: 'Chat-Duell' };
+const MODE_LABELS = { turnboard: 'Quiz-Board mit Teams', board: 'Jeopardy/Quizduell-Board', feud: 'Umfrage-Duell' };
 const LAST_PRIVATE_KEY = 'pq:lastPrivate';
 
 const host = createBuzzerHost();
@@ -58,35 +58,55 @@ $$('.js-new-room').forEach((el) => el.addEventListener('click', () => host.newRo
 let demoQuizzes = [];
 let privateQuizzes = [];
 
-function quizCard(entry, onClick) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = `quiz-card mode-${entry.mode}`;
-  const title = document.createElement('span');
-  title.className = 'quiz-title';
-  title.textContent = entry.title;
-  const mode = document.createElement('span');
-  mode.className = 'quiz-mode';
-  mode.textContent = MODE_LABELS[entry.mode] || entry.mode;
-  b.append(title, mode);
-  b.addEventListener('click', onClick);
-  return b;
+// Dropdown option values: "demo:<index>" or "local:<index>".
+const select = $('quiz-select');
+
+function selectedEntry() {
+  const [kind, i] = select.value.split(':');
+  return kind === 'demo' ? demoQuizzes[i] : kind === 'local' ? privateQuizzes[i] : null;
 }
 
+function showQuizType() {
+  const entry = selectedEntry();
+  $('quiz-type').textContent = entry ? MODE_LABELS[entry.mode] || 'Unbekannter Quiz-Typ' : '';
+}
+
+function renderSelect(preferred) {
+  const keep = preferred ?? select.value;
+  const group = (label, list, kind) => {
+    const g = document.createElement('optgroup');
+    g.label = label;
+    list.forEach((q, i) => g.append(new Option(q.title, `${kind}:${i}`)));
+    return g;
+  };
+  const groups = [];
+  if (demoQuizzes.length) groups.push(group('Demo-Quizze', demoQuizzes, 'demo'));
+  if (privateQuizzes.length) groups.push(group('Eigene Quizze', privateQuizzes, 'local'));
+  if (groups.length) select.replaceChildren(...groups);
+  else select.replaceChildren(new Option('Keine Quizze vorhanden'));
+  select.disabled = $('btn-start').disabled = !groups.length;
+  if ([...select.options].some((o) => o.value === keep)) select.value = keep;
+  showQuizType();
+}
+
+select.addEventListener('change', showQuizType);
+$('btn-start').addEventListener('click', () => {
+  const [kind] = select.value.split(':');
+  const entry = selectedEntry();
+  if (entry) (kind === 'local' ? startPrivate : startDemo)(entry);
+});
+
 async function loadDemoList() {
-  const box = $('quizzes');
   try {
     const res = await fetch('quizzes/index.json', { cache: 'no-cache' });
     demoQuizzes = res.ok ? await res.json() : [];
   } catch {
     demoQuizzes = [];
   }
-  box.replaceChildren(...demoQuizzes.map((q) => quizCard(q, () => startDemo(q))));
-  if (!demoQuizzes.length) box.innerHTML = '<p class="empty">Keine Demo-Quizze vorhanden.</p>';
 }
 
-function renderPrivate() {
-  $('private-quizzes').replaceChildren(...privateQuizzes.map((q) => quizCard(q, () => startPrivate(q))));
+function renderPrivate(preferred) {
+  renderSelect(preferred);
   let last = null;
   try {
     last = localStorage.getItem(LAST_PRIVATE_KEY);
@@ -136,7 +156,7 @@ $('folder-input').addEventListener('change', async (e) => {
   }
   found.sort((a, b) => a.title.localeCompare(b.title, 'de'));
   privateQuizzes = found;
-  renderPrivate();
+  renderPrivate('local:0');
   if (found.length === 1) startPrivate(found[0]);
 });
 
@@ -167,6 +187,7 @@ function showGame(title) {
   $('picker').hidden = true;
   $('game').hidden = false;
   $('quiz-title').textContent = title;
+  delete document.body.dataset.mode;
   document.title = `${title} – PartyQuiz`;
 }
 
@@ -174,6 +195,7 @@ function showPicker() {
   unmount();
   $('game').hidden = true;
   $('picker').hidden = false;
+  delete document.body.dataset.mode;
   document.title = 'PartyQuiz';
   history.replaceState(null, '', location.pathname + location.search);
   renderPrivate();
@@ -243,6 +265,7 @@ async function startQuiz(quizId, quiz, asset) {
     },
     sound: { ding: sound.ding, wrong: sound.wrong, fanfare: sound.fanfare, buzz: sound.buzz },
   };
+  document.body.dataset.mode = String(quiz.mode);
   buzzer.clear(); // no buzzes carry over from the previous quiz
   if (Array.isArray(quiz.teams)) ctx.setTeams(quiz.teams);
   try {
@@ -372,7 +395,7 @@ document.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k === 'f') toggleFullscreen();
   else if (k === 'q' && inGame) toggleQr();
-  else if (k === 'b' && inGame) buzzer.arm();
+  else if (k === 'b' && inGame && document.body.dataset.mode !== 'turnboard') buzzer.arm();
   else if (k === 'escape' && !$('qr-overlay').hidden) toggleQr(false);
   else return;
   e.preventDefault();

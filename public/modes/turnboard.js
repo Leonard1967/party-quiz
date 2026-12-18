@@ -165,6 +165,7 @@ export function mount(root, quiz, ctx) {
       const set = () => { sp.style.fontSize = fs + 'px'; };
       set();
       while (fs > 8 && (sp.scrollWidth > sp.clientWidth + 1 || sp.offsetHeight > H || sp.offsetHeight > fs * 1.08 * 2.1)) { fs -= 1; set(); }
+      fs *= 0.9; set();
     });
   }
 
@@ -183,7 +184,6 @@ export function mount(root, quiz, ctx) {
       const id = `${state.board}-${ci}-${r}`, used = id in state.used;
       const cell = btn('', 'tb-cell' + (used ? ' used' : ''), () => openQ(ci, r));
       cell.append(el('span', 'tb-val', String(q.value)));
-      if (q.hint) cell.append(el('small', '', q.hint));
       cell.disabled = used;
       const owner = state.used[id];
       if (used && owner != null && state.teams[owner]) { cell.classList.add('won'); cell.style.borderColor = color(state.teams[owner]).hex; }
@@ -287,6 +287,7 @@ export function mount(root, quiz, ctx) {
     if (cur.answerer === i) cur.answerer = null;
     save(); sfx('minus'); renderTeams();
     if (!cur.revealed && cur.answerer == null) {
+      stopTimer(); // frozen until a steal buzz restarts it
       const names = remaining().map(k => state.teams[k].name);
       cur.stealing = names.length > 0;
       if (names.length) ctx.buzzer.arm({ eligible: names }); else ctx.buzzer.lock();

@@ -23,6 +23,9 @@ kbd { font: inherit; font-size: .75em; padding: 0 5px; border: 1px solid current
 .load-error pre { font-size: 18px; white-space: pre-wrap; background: #160b16; border: 1px solid #5a2030; padding: 20px; border-radius: 10px; color: #ffc9c9; }
 .load-error a { font-size: 24px; color: #ffd34d; }
 
+/* turnboard drives the buzzer itself: no manual buzzer panel, no room code in the top bar */
+body[data-mode="turnboard"] .buzzer-panel, body[data-mode="turnboard"] .tb-room { display: none; }
+
 /* Buzzer panel */
 .buzzer-panel {
   /* docked in the centre of the top bar so it never covers the game's score bars */

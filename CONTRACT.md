@@ -35,15 +35,22 @@ tools/                     one-off Python importers (venv at F:\PartyQuiz\.venv)
 
 ## Host app (`public/index.html`)
 
-- View 1 (picker): cards from `quizzes/index.json`, plus "Eigenes Quiz laden (Ordner)"
-  (`<input type=file webkitdirectory>`): every `quiz.json` in the chosen folder becomes a card
-  (exactly one → started at once); image paths are mapped to `blob:` URLs. The last private
+- View 1 (picker): a dropdown (`#quiz-select`, groups "Demo-Quizze" / "Eigene Quizze") plus
+  "Starten"; below it the selected quiz's type in German (`MODE_LABELS` in shell.js, never the raw
+  mode id). Demo entries come from `quizzes/index.json`; "Eigenes Quiz laden (Ordner)"
+  (`<input type=file webkitdirectory>`, with a short explanation: folder with `quiz.json` and
+  optional `img/`, or a folder of such folders): every `quiz.json` in the chosen folder becomes an
+  entry (exactly one → started at once); image paths are mapped to `blob:` URLs. The last private
   quiz's title is kept in localStorage (`pq:lastPrivate`) so after a reload the picker says
   "Ordner erneut wählen". Room code, QR code and broker status are shown here.
 - View 2 (game): shell + mounted mode. Switching quizzes never reloads the page, so phones stay
   connected. A demo quiz is reflected in the hash (`#quiz=<id>`) and re-opened after a reload.
   On a switch the shell removes the mode's document/window listeners, `ctx.buzzer.onState`
   subscriptions and `modes/*.css` links, and gives the next mode a fresh `root`.
+- Top bar: "Quiz wechseln", "Handys verbinden" (QR overlay with room code), "Vollbild", the room
+  code with broker dot, and the buzzer panel (Freigeben/Sperren/Nächster, key `B`). The shell sets
+  `body[data-mode]` to the running quiz's mode; for `turnboard` the buzzer panel and the room
+  code are hidden and `B` does nothing, because that mode drives the buzzer itself.
 
 ## Buzzer transport (PeerJS / WebRTC)
 

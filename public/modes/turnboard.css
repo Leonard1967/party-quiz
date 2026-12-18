@@ -37,12 +37,11 @@
 /* board */
 .tb-board { flex: 1; min-height: 0; display: grid; gap: 1.4cqh 1cqw; }
 .tb-cat { background: var(--red); border: 2px solid var(--red-l); border-radius: 1.6cqh; display: flex; align-items: center; justify-content: center; text-align: center; text-transform: uppercase; padding: 0 .6cqw; min-width: 0; overflow: hidden; }
-.tb-cat span { display: block; width: 100%; line-height: 1.08; word-break: keep-all; overflow-wrap: normal; }
+.tb-cat span { display: block; width: 100%; line-height: 1.08; word-break: keep-all; overflow-wrap: normal;
+  text-shadow: .05em .05em 0 #000, -.05em .05em 0 #000, .05em -.05em 0 #000, -.05em -.05em 0 #000, .07em 0 0 #000, -.07em 0 0 #000, 0 .07em 0 #000, 0 -.07em 0 #000; }
 .tb-cell { background: var(--blue); border: 2px solid var(--blue-l); border-radius: 1.6cqh; font-size: 5cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4cqh; min-width: 0; transition: transform .1s, background .2s; }
-.tb-cell small { font-size: 1.6cqh; color: #b9c6e8; text-transform: uppercase; line-height: 1.1; padding: 0 .4cqw; }
 .tb-cell:hover { transform: scale(1.04); background: #1a55b8; }
 .tb-cell.used, .tb-cell.used:hover { transform: none; background: #1b2238; border-color: #333c58; color: #4a5372; cursor: default; }
-.tb-cell.used small { color: #4a5372; }
 .tb-cell.won { border-width: .7cqh; }
 
 /* team bar */

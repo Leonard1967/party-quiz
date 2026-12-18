@@ -12,16 +12,28 @@
   <main id="picker" class="picker">
     <section class="left">
       <h1>PartyQuiz</h1>
-      <p class="sub">Quiz auswählen</p>
-      <div id="quizzes" class="quiz-grid"><p class="empty">Lade Quizze…</p></div>
-      <h2 class="section">Eigene Quizze</h2>
-      <div id="private-quizzes" class="quiz-grid"></div>
-      <div class="private-row">
-        <label class="folder-btn">
-          Eigenes Quiz laden (Ordner)
-          <input id="folder-input" type="file" webkitdirectory multiple hidden>
-        </label>
-        <span id="private-hint" class="private-hint"></span>
+      <div class="card">
+        <label class="label" for="quiz-select">Quiz auswählen</label>
+        <div class="pick-row">
+          <select id="quiz-select" class="quiz-select" disabled><option>Lade Quizze…</option></select>
+          <button id="btn-start" class="start-btn" type="button" disabled>Starten</button>
+        </div>
+        <p id="quiz-type" class="quiz-type"></p>
+      </div>
+      <div class="card">
+        <span class="label">Eigenes Quiz</span>
+        <p class="explain">
+          Wähle einen Ordner mit einer <code>quiz.json</code> (Format siehe README) und optional einem
+          Unterordner <code>img/</code> mit den Bildern. Ein Ordner mit mehreren Quiz-Ordnern geht auch.
+          Die Dateien bleiben auf diesem Rechner.
+        </p>
+        <div class="private-row">
+          <label class="folder-btn">
+            Eigenes Quiz laden (Ordner)
+            <input id="folder-input" type="file" webkitdirectory multiple hidden>
+          </label>
+          <span id="private-hint" class="private-hint"></span>
+        </div>
       </div>
     </section>
     <aside class="right">
