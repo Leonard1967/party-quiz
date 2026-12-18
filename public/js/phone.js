@@ -1,4 +1,4 @@
-// Phone buzzer: pick a name, then one huge BUZZ button.
+// Phone buzzer: pick a team, then one huge BUZZ button.
 import { createBuzzerClient } from './buzzer-client.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,7 +11,7 @@ function loadMe() {
   } catch {}
   // crypto.randomUUID needs a secure context (https); plain http on the LAN only has getRandomValues.
   const bytes = crypto.getRandomValues(new Uint8Array(8));
-  return { id: [...bytes].map((b) => b.toString(16).padStart(2, '0')).join(''), name: '' };
+  return { id: [...bytes].map((b) => b.toString(16).padStart(2, '0')).join(''), name: '', room: '' };
 }
 
 const me = loadMe();
@@ -28,6 +28,8 @@ let state = null;
 let buzzedArm = null; // armId of the round in which I pressed
 let vibedArm = null;
 let vibedFirst = null;
+let joined = false; // hello sent with a team chosen (or confirmed) in this page load
+let autoJoin = true; // until the first team list arrives: reuse the stored team if it is still offered
 
 // ---------- Room code ----------
 
@@ -40,13 +42,24 @@ if (/^[A-Z]{4}$/.test(room)) {
     localStorage.setItem(ROOM_KEY, room);
   } catch {}
   $('change-room').textContent = room;
-  client = createBuzzerClient(room, () => (me.name ? { type: 'hello', role: 'phone', id: me.id, name: me.name } : null));
+  client = createBuzzerClient(room, () => (joined ? { type: 'hello', role: 'phone', id: me.id, name: me.name } : null));
   client.onConnection((up, status) => {
     $('conn').classList.toggle('up', up);
     $('conn-text').textContent = up ? 'Verbunden' : status === 'no-room' ? `Raum ${room} nicht gefunden` : 'Verbinde…';
   });
   client.onState((s) => {
     state = s;
+    const teams = s.teams || [];
+    if (teams.length) {
+      // Reuse a stored team only if it was picked in this room and the host still offers it.
+      if (autoJoin && !joined && me.room === room && teams.includes(me.name)) chooseName(me.name);
+      autoJoin = false;
+      // Chosen team no longer exists (new game, renamed): back to the picker.
+      if (joined && !teams.includes(me.name)) {
+        joined = false;
+        showStep('name');
+      }
+    }
     renderTeams();
     renderBuzz();
   });
@@ -63,7 +76,7 @@ $('change-room').addEventListener('click', (e) => {
   location.search = '';
 });
 
-// ---------- Step 1: name ----------
+// ---------- Step 1: team ----------
 
 function showStep(step) {
   $('step-room').hidden = step !== 'room';
@@ -75,7 +88,7 @@ function showStep(step) {
       $('room-input').value = localStorage.getItem(ROOM_KEY) || '';
     } catch {}
   } else if (step === 'name') {
-    $('name-input').value = me.name;
+    $('name-input').value = me.room === room ? me.name : '';
     renderTeams();
   } else {
     $('me-name').textContent = me.name;
@@ -86,11 +99,14 @@ function showStep(step) {
 function renderTeams() {
   const box = $('team-picks');
   box.replaceChildren();
+  const known = !!state?.teams?.length;
+  $('team-wait').hidden = known;
+  $('name-form').hidden = known;
   (state?.teams || []).forEach((t, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = t;
-    if (t === me.name) b.classList.add('current');
+    if (joined && t === me.name) b.classList.add('current');
     const color = state.colors?.[i];
     if (color) {
       b.classList.add('team');
@@ -106,6 +122,8 @@ function chooseName(name) {
   name = name.replace(/\s+/g, ' ').trim().slice(0, 30);
   if (!name) return;
   me.name = name;
+  me.room = room;
+  joined = true;
   saveMe();
   client?.hello();
   showStep('buzz');
@@ -195,4 +213,12 @@ buzzBtn.addEventListener('pointerdown', press);
 buzzBtn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
 buzzBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
-showStep(!client ? 'room' : me.name ? 'buzz' : 'name');
+// Space bar buzzes too (laptop/PC as buzzer).
+document.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || $('step-buzz').hidden || e.target.closest?.('input, textarea')) return;
+  e.preventDefault();
+  if (!e.repeat) press(e);
+});
+$('key-hint').hidden = !matchMedia('(pointer: fine)').matches;
+
+showStep(client ? 'name' : 'room');

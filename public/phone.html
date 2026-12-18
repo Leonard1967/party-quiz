@@ -22,20 +22,22 @@
 
   <section id="step-name" class="step-name" hidden>
     <h1>PartyQuiz</h1>
-    <p class="lead">Wie heißt dein Team?</p>
+    <p class="lead">Welches Team bist du?</p>
+    <p id="team-wait" class="wait">Warte auf Teams vom Host…</p>
     <div id="team-picks" class="team-picks"></div>
     <form id="name-form" class="name-form" autocomplete="off">
-      <input id="name-input" type="text" maxlength="30" placeholder="Eigener Name" enterkeyhint="go">
-      <button type="submit">Los</button>
+      <input id="name-input" type="text" maxlength="30" placeholder="Teamname" enterkeyhint="go">
+      <button type="submit">Beitreten</button>
     </form>
   </section>
 
   <section id="step-buzz" class="step-buzz" hidden>
-    <div class="me"><span id="me-name"></span> · <a href="#" id="rename">Name ändern</a> · Raum <a href="#" id="change-room"></a></div>
+    <div class="me"><span id="me-name"></span> · <a href="#" id="rename">Team ändern</a> · Raum <a href="#" id="change-room"></a></div>
     <button id="buzz" class="buzz locked" type="button">
       <span id="buzz-main" class="buzz-main">Warte auf Freigabe…</span>
       <span id="buzz-sub" class="buzz-sub"></span>
     </button>
+    <p id="key-hint" class="key-hint" hidden>Leertaste = Buzzer</p>
   </section>
 
   <script src="vendor/peerjs.min.js"></script>
