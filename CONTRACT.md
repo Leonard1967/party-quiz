@@ -27,7 +27,7 @@ public/js/sound.js         WebAudio synth: ding(), wrong(), fanfare(), buzz()
 public/vendor/             peerjs.min.js, qrcode-generator.mjs (+ their LICENSE files)
 public/modes/board.js + board.css   mode "board" (Jeopardy and Quizduell)
 public/modes/feud.js  + feud.css    mode "feud" (Chat-Duell)
-public/quizzes/index.json  demo quizzes [{id, title, mode, path}], path = folder relative to public/ ("quizzes/demo-board/")
+public/quizzes/index.json  demo quizzes [{id, title, mode, path}], path = folder relative to public/ ("quizzes/zwei-boards/")
 public/quizzes/<id>/quiz.json  demo quiz; images in its img/
 quizzes/private/<id>/      private decks (gitignored, never in public/); loaded via the folder picker
 tools/                     one-off Python importers (venv at F:\PartyQuiz\.venv)
@@ -144,6 +144,87 @@ quiz folder (`img/…`) or null. Text may contain `\n` (render with `white-space
   board. A used field can be reopened (click again) but stays grey. Team names editable in
   place, "+ Team" adds a team (max 6), "Neues Spiel" resets after confirm(). Multiple boards
   → tabs. State persists via ctx.save.
+
+### mode "turnboard" (turn-based board with team setup, timer and phone steals)
+
+Port of the standalone private quiz `quizzes/private/Quiz zwei Boards.html` (sources:
+`quizzes/private/zwei-boards-build/template.html` = look + game logic, `questions.json` =
+content). Look and features follow that template; the existing `board` mode stays untouched
+(private Jeopardy/Quizduell decks still use it).
+
+Files: `public/modes/turnboard.js` + `turnboard.css` (game), `public/modes/turnboard-setup.js`
++ `turnboard-setup.css` (setup and rules screens). Each loads its own CSS via
+`new URL('./x.css', import.meta.url)`.
+
+```json
+{
+  "title": "Quiz zwei Boards", "mode": "turnboard",
+  "teams": ["Team 1", "Team 2"],
+  "timer": 45,
+  "wrong": 0.5,
+  "rules": ["line 1", "line 2"],
+  "boards": [
+    {"name": "Board 1",
+     "categories": [
+       {"name": "Essen", "note": null, "questions": [
+         {"value": 100, "q": "…", "a": "…", "qImg": null, "aImg": null,
+          "hint": null, "range": null, "song": null, "credit": null}
+       ]}
+     ],
+     "final": {"category": "Weltwissen", "q": "…", "a": "…", "qImg": null, "aImg": null}}
+  ]
+}
+```
+- Values 100/200/300/500; a category whose questions are all 250 is a fixed-value category
+  (each card shows its `hint` on the board face). `range` = accepted range for estimate
+  questions, shown in the answer view. `song` = text revealed by the "Song anzeigen" toggle.
+  `credit` = image credit shown in the answer view. Category `note` = short explanation shown
+  in the question view of every question of that category.
+- `rules`: lines shown on the rules screen (German), plain text; `**x**` marks bold, a line
+  starting with `- ` is a sub-point of the previous line. Rendered with textContent only.
+
+`turnboard-setup.js` exports:
+```
+COLORS                                  [{key, label, hex}] Rot, Blau, Grün, Gelb, Lila, Orange, Rosa (hex from template.html)
+runSetup(root, {defaults, saved})       -> Promise<[{name, color}]>   1–6 teams; color = COLORS[i].key
+                                           defaults = quiz.teams; saved = previous teams or null
+showRules(root, {rules, timer})         -> Promise<void>  overlay; resolves when closed ("Los geht's")
+```
+
+Game flow (`turnboard.js`):
+- mount: saved state → board directly; else `runSetup` → `showRules` → board. After setup
+  call `ctx.setTeams(names, colors)` (colors = hex per team). Header buttons "Regeln"
+  (`showRules` again) and "Neues Spiel" (confirm → clear state → setup). Board tabs per board.
+- Turn order: `turn` index; the team on turn picks a field; after every field the turn moves to
+  the next team, regardless of who scored. "Am Zug: <Team>" shown in the team's colour.
+- Field click → question view; `ctx.buzzer.lock()`; timer `quiz.timer` s starts (silent bar +
+  small digits on the card, red at 0, click on the timer restarts it).
+- Answering: the team on turn answers first. Host buttons for the current answerer ✓ / ✗ are
+  usable at once (no need to reveal the answer first, because steals happen before the reveal).
+  ✓ → +value, question closes. ✗ → −value×`wrong`, that team is out for this field, then
+  `ctx.buzzer.arm({eligible: <names of teams not yet out>})`. First buzz (state `taken`) → that
+  team becomes the current answerer, timer restarts. ✓ → +value; ✗ → −value×`wrong`, out,
+  re-arm with the remaining teams. Nobody left → `lock()`. Fallback without phones: host can
+  click ✓/✗ next to any team that is not out.
+- "Antwort zeigen" toggles the answer (and range/credit/note); first reveal stops the timer and
+  locks the buzzer (no more steals). "Song anzeigen" toggles `song`. Nothing auto-hides.
+- Used fields are locked (not reopenable). A field scored by a team gets an outline in that
+  team's colour. "Zurück zum Board" closes the question.
+- Finale per board (button on the board tab): wager 0 … team score per team, wagers lock at
+  "Frage zeigen", ✓/✗ per team appear after the answer is shown.
+- Sounds (click, open, plus, minus, reveal, finale) as in the template, own WebAudio synth in
+  the module; mute toggle in the mode header (persisted in state).
+- State via ctx.save: teams [{name,color}], turn, scores, used {"b-c-q": teamIndex|null},
+  finals, mute. Keys F, Q, B stay with the shell.
+
+Buzzer additions (apply to all modes):
+- `ctx.buzzer.arm(opts?)` — `opts.eligible`: array of team names allowed to buzz, or
+  omitted/null = everyone. Host command `{type:"arm", eligible}`. A buzz from a phone whose
+  name is not in `eligible` is ignored.
+- `ctx.setTeams(names, colors?)` — host command `{type:"teams", names, colors}`.
+- State message gains `eligible: [...] | null` and `colors: [...] | null` (aligned with
+  `teams`). The phone shows "Nicht freigegeben" (button disabled) when `eligible` excludes
+  its name, and uses its team colour as accent when known.
 
 ### mode "feud" (Chat-Duell)
 ```json

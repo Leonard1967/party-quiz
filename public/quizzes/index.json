@@ -1,4 +1,4 @@
 [
-  {"id": "demo-board", "title": "Demo: Allgemeinwissen", "mode": "board", "path": "quizzes/demo-board/"},
+  {"id": "zwei-boards", "title": "Quiz zwei Boards", "mode": "turnboard", "path": "quizzes/zwei-boards/"},
   {"id": "demo-feud", "title": "Demo: Umfrage-Duell", "mode": "feud", "path": "quizzes/demo-feud/"}
 ]

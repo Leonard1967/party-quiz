@@ -21,6 +21,8 @@ export function createBuzzerHost() {
     armId: Date.now(), // time-based start so a host reload never reuses an old armId; extra field: lets phones tell a new arm from a "next"
     players: new Map(), // id -> {id, name, conns}
     teams: [],
+    colors: null, // hex per team (aligned with teams) or null
+    eligible: null, // team names allowed to buzz in the current arm, or null = everyone
   };
 
   // ---------- state machine ----------
@@ -33,6 +35,8 @@ export function createBuzzerHost() {
       buzzes: state.buzzes.map((b) => ({ id: b.id, name: state.players.get(b.id)?.name ?? '?', ms: Math.round(b.t - t0) })),
       players: [...state.players.values()].map((p) => ({ id: p.id, name: p.name, connected: p.conns > 0 })),
       teams: state.teams,
+      colors: state.colors,
+      eligible: state.eligible,
       armId: state.armId,
     };
   }
@@ -76,6 +80,7 @@ export function createBuzzerHost() {
     if (msg.type === 'buzz') {
       const id = conn.playerId;
       if (!id || state.status === 'locked' || state.buzzedThisArm.has(id)) return;
+      if (state.eligible && !state.eligible.includes(state.players.get(id)?.name)) return;
       state.buzzedThisArm.add(id);
       state.buzzes.push({ id, t: now });
       if (state.status === 'armed') state.status = 'taken';
@@ -90,6 +95,7 @@ export function createBuzzerHost() {
         state.status = 'armed';
         state.buzzes = [];
         state.buzzedThisArm.clear();
+        state.eligible = Array.isArray(msg.eligible) ? msg.eligible.map((n) => cleanStr(n, 30)).filter(Boolean) : null;
         state.armId++;
         break;
       case 'lock':
@@ -103,9 +109,17 @@ export function createBuzzerHost() {
         state.buzzes.shift();
         state.status = state.buzzes.length ? 'taken' : 'armed';
         break;
-      case 'teams':
-        state.teams = Array.isArray(msg.names) ? msg.names.map((n) => cleanStr(n, 30)).filter(Boolean).slice(0, 12) : [];
+      case 'teams': {
+        const names = Array.isArray(msg.names) ? msg.names : [];
+        const colors = Array.isArray(msg.colors) ? msg.colors : null;
+        const pairs = names
+          .map((n, i) => [cleanStr(n, 30), colors && /^#[0-9a-f]{3,8}$/i.test(colors[i]) ? colors[i] : null])
+          .filter(([n]) => n)
+          .slice(0, 12);
+        state.teams = pairs.map(([n]) => n);
+        state.colors = colors ? pairs.map(([, c]) => c) : null;
         break;
+      }
       default:
         return false;
     }

@@ -86,14 +86,19 @@ function showStep(step) {
 function renderTeams() {
   const box = $('team-picks');
   box.replaceChildren();
-  for (const t of state?.teams || []) {
+  (state?.teams || []).forEach((t, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = t;
     if (t === me.name) b.classList.add('current');
+    const color = state.colors?.[i];
+    if (color) {
+      b.classList.add('team');
+      b.style.setProperty('--team', color);
+    }
     b.addEventListener('click', () => chooseName(t));
     box.append(b);
-  }
+  });
   box.hidden = !box.children.length;
 }
 
@@ -119,17 +124,27 @@ $('rename').addEventListener('click', (e) => {
 
 // ---------- Step 2: buzz ----------
 
+// eligible = team names allowed to buzz in this arm, null = everyone.
+const isBlocked = () => Array.isArray(state?.eligible) && !state.eligible.includes(me.name);
+
 function renderBuzz() {
   if (!state || $('step-buzz').hidden) return;
   const btn = $('buzz');
   const myIndex = state.buzzes.findIndex((b) => b.id === me.id);
   const iBuzzed = myIndex >= 0 || buzzedArm === state.armId;
   const first = state.buzzes[0];
+  const blocked = isBlocked();
+  const color = state.colors?.[state.teams.indexOf(me.name)];
+  document.body.style.setProperty('--team', color || '');
   let cls, main, sub = '';
 
   if (state.status === 'locked') {
     cls = 'locked';
     main = 'Warte auf Freigabe…';
+  } else if (blocked) {
+    cls = 'locked';
+    main = 'Nicht freigegeben';
+    if (first) sub = `${first.name} ist dran`;
   } else if (state.status === 'armed') {
     if (iBuzzed) {
       cls = 'other';
@@ -157,14 +172,15 @@ function renderBuzz() {
     else if (!iBuzzed) sub = 'Tippen, um dich einzureihen';
   }
 
-  btn.className = `buzz ${cls}`;
+  btn.className = `buzz ${cls}${color ? ' team' : ''}`;
+  btn.disabled = state.status === 'locked' || blocked;
   $('buzz-main').textContent = main;
   $('buzz-sub').textContent = sub;
 }
 
 function press(e) {
   e.preventDefault();
-  if (!state || state.status === 'locked') return;
+  if (!state || state.status === 'locked' || isBlocked()) return;
   if (buzzedArm === state.armId || state.buzzes.some((b) => b.id === me.id)) return;
   if (!client?.send({ type: 'buzz' })) return;
   buzzedArm = state.armId;

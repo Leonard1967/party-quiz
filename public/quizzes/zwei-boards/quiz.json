@@ -1,0 +1,649 @@
+{
+  "title": "Quiz zwei Boards",
+  "mode": "turnboard",
+  "teams": [
+    "Team 1",
+    "Team 2"
+  ],
+  "timer": 45,
+  "wrong": 0.5,
+  "rules": [
+    "Die Teams sind **reihum am Zug** und wählen ein Feld.",
+    "Pro Antwort habt ihr **45 Sekunden**, ein Timer läuft mit.",
+    "Das Team am Zug antwortet zuerst.",
+    "- **Richtig:** volle Punkte.",
+    "- **Falsch:** minus halber Wert, dann dürfen die anderen Teams klauen.",
+    "**Klauen:** Wer zuerst auf dem Handy buzzert, antwortet. Wer falsch lag, darf bei dieser Frage nicht mehr buzzern; die übrigen Teams können weiter klauen.",
+    "- **Richtig:** volle Punkte.",
+    "- **Falsch:** minus halber Wert.",
+    "**Schätzfragen:** Das Team am Zug schätzt zuerst. Richtig ist alles, was höchstens 10 % neben der Lösung liegt.",
+    "Jedes Feld kann nur **einmal** gespielt werden.",
+    "Am Ende jedes Boards gibt es ein **Finale:** jedes Team setzt 0 bis zu seinem Punktestand, richtig plus Einsatz, falsch minus Einsatz."
+  ],
+  "boards": [
+    {
+      "name": "Board 1",
+      "categories": [
+        {
+          "name": "Essen",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Aus welchem Land stammt Sushi?",
+              "a": "Japan",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Was ist die Hauptzutat von Guacamole?",
+              "a": "Avocado",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Wie heißt die „fünfte Geschmacksrichtung“?",
+              "a": "Umami",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Welches Gewürz besteht aus den getrockneten Blütennarben eines Krokus?",
+              "a": "Safran",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Flaggen",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Zu wem gehört diese Flagge?",
+              "a": "Europäische Union",
+              "qImg": "img/flag_eu.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Zu wem gehört diese Flagge?",
+              "a": "Gryffindor (Harry Potter)",
+              "qImg": "img/banner_gryffindor.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Zu wem gehört diese Flagge?",
+              "a": "Färöer",
+              "qImg": "img/flag_faroe.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Zu wem gehört diese Flagge?",
+              "a": "Uganda",
+              "qImg": "img/flag_uganda.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Tiere",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was ist das größte Landtier?",
+              "a": "Afrikanischer Elefant",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welches Säugetier kann als einziges aktiv fliegen?",
+              "a": "Fledermaus",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Welches Säugetier legt Eier?",
+              "a": "Schnabeltier (Ameisenigel zählt auch)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Welche Hunderasse ist für ihre blauschwarze Zunge bekannt?",
+              "a": "Chow-Chow (Shar-Pei zählt auch)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Feiertage",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Auf welches Datum fällt der 1. Weihnachtsfeiertag?",
+              "a": "25. Dezember",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "An welchem Datum ist der Independence Day in den USA?",
+              "a": "4. Juli",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Am 31. Oktober ist in mehreren Bundesländern Feiertag, aber nicht wegen Halloween. Welcher?",
+              "a": "Reformationstag",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "In welchem Land feiert man am 5. November mit Feuerwerk, dass ein Anschlag auf das Parlament gescheitert ist?",
+              "a": "Großbritannien (Guy Fawkes Night)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Wetter",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Wie heißen Klumpen aus Eis, die bei Sommergewittern vom Himmel fallen?",
+              "a": "Hagel",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welche Farbe liegt beim Regenbogen ganz außen?",
+              "a": "Rot",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Zwischen Blitz und Donner vergehen 6 Sekunden. Wie weit ist das Gewitter entfernt?",
+              "a": "ca. 2 km (Schall schafft etwa 1 km in 3 Sekunden)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Wie heißt die Skala von 0 bis 12 für Windstärken?",
+              "a": "Beaufort-Skala",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Google Translate 20x",
+          "note": "Dieser Begriff wurde 20-mal hin und her übersetzt.",
+          "questions": [
+            {
+              "value": 250,
+              "q": "„Die Person, die für andere ein Loch macht, besucht es danach persönlich.“",
+              "a": "Wer anderen eine Grube gräbt, fällt selbst hinein",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Sprichwort",
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "„Der Chef der Kreise: Die Leute, die mit ihm laufen“",
+              "a": "Der Herr der Ringe: Die Gefährten",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Filmtitel",
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "„Ein Himmelslicht, das deine Bezeichnung mit sich trägt“",
+              "a": "Ein Stern (der deinen Namen trägt)",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Songtitel",
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "„Die jungen Textilien des Monarchen“",
+              "a": "Des Kaisers neue Kleider",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Märchen",
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        }
+      ],
+      "final": {
+        "category": "Weltwissen",
+        "q": "Welches Tier ist das Nationaltier Schottlands?",
+        "a": "Einhorn",
+        "qImg": null,
+        "aImg": null
+      }
+    },
+    {
+      "name": "Board 2",
+      "categories": [
+        {
+          "name": "Trinken",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Um Bier zu brauen, braucht man Hopfen, Malz, Hefe und …?",
+              "a": "Wasser",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Woraus wird Sake gebraut?",
+              "a": "Reis",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Aus welcher Pflanze wird Tequila hergestellt?",
+              "a": "Agave",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Welches Getränk ist das?",
+              "a": "Irish Coffee",
+              "qImg": "img/photo_irish_coffee.jpg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": "Foto: Marler, Wikimedia Commons (commons.wikimedia.org/wiki/File:Irish_Coffee.jpg), Lizenz CC BY-SA 3.0, zugeschnitten"
+            }
+          ]
+        },
+        {
+          "name": "Umriss",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Italien",
+              "qImg": "img/outline_italy.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Schweiz",
+              "qImg": "img/outline_switzerland.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Ägypten",
+              "qImg": "img/outline_egypt.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Simbabwe",
+              "qImg": "img/outline_zimbabwe.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Schätzfragen",
+          "note": "Richtig ist alles, was höchstens 10 % daneben liegt.",
+          "questions": [
+            {
+              "value": 100,
+              "q": "Wie viele Knochen hat ein erwachsener Mensch?",
+              "a": "206",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 186 bis 226",
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Wie viele Mitgliedsstaaten haben die Vereinten Nationen?",
+              "a": "193",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 174 bis 212",
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Wie lang war die Berliner Mauer rund um West-Berlin in Kilometern?",
+              "a": "ca. 155 km",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 140 bis 170 km",
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Wie weit ist der Mond im Schnitt von der Erde entfernt, in Kilometern?",
+              "a": "ca. 384.400 km",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 345.960 bis 422.840 km",
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Pizza",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Aus welcher Stadt stammt die Pizza Napoletana?",
+              "a": "Neapel",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welche Pizza ist nach einer Königin benannt?",
+              "a": "Margherita",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Was heißt „Quattro Stagioni“?",
+              "a": "Vier Jahreszeiten",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "In welchem Land wurde die Pizza Hawaii erfunden?",
+              "a": "Kanada",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Kennzeichen",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Für welche Stadt steht dieses Kennzeichen?",
+              "a": "Hamburg",
+              "qImg": "img/plate_hh.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welches Länderkürzel hat die Schweiz?",
+              "a": "CH",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Aus welchem Land kommt dieses Auto?",
+              "a": "Spanien (E für España)",
+              "qImg": "img/plate_es.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Mit welcher Zahl beginnen in Deutschland die Kennzeichen von Diplomaten?",
+              "a": "0 (Null)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Musik erraten",
+          "note": null,
+          "questions": [
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Billie Jean“ von Michael Jackson",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Billie Jean“ von Michael Jackson",
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Take On Me“ von a-ha",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Take On Me“ von a-ha",
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„99 Luftballons“ von Nena",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„99 Luftballons“ von Nena",
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Africa“ von Toto",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Africa“ von Toto",
+              "credit": null
+            }
+          ]
+        }
+      ],
+      "final": {
+        "category": "Weltwissen",
+        "q": "Mit welchem Land hat Frankreich die längste Landgrenze?",
+        "a": "Brasilien (über Französisch-Guayana)",
+        "qImg": null,
+        "aImg": null
+      }
+    }
+  ]
+}

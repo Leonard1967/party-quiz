@@ -13,7 +13,7 @@ const LAST_PRIVATE_KEY = 'pq:lastPrivate';
 const host = createBuzzerHost();
 
 const buzzer = {
-  arm: () => host.send({ type: 'arm' }),
+  arm: (opts) => host.send({ type: 'arm', eligible: Array.isArray(opts?.eligible) ? opts.eligible.map(String) : null }),
   lock: () => host.send({ type: 'lock' }),
   clear: () => host.send({ type: 'clear' }),
   next: () => host.send({ type: 'next' }),
@@ -238,8 +238,8 @@ async function startQuiz(quizId, quiz, asset) {
         return off;
       },
     },
-    setTeams(names) {
-      host.send({ type: 'teams', names: Array.isArray(names) ? names.map(String) : [] });
+    setTeams(names, colors) {
+      host.send({ type: 'teams', names: Array.isArray(names) ? names.map(String) : [], colors: Array.isArray(colors) ? colors.map(String) : null });
     },
     sound: { ding: sound.ding, wrong: sound.wrong, fanfare: sound.fanfare, buzz: sound.buzz },
   };
