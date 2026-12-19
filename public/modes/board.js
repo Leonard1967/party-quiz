@@ -9,7 +9,7 @@ export function mount(root, quiz, ctx) {
   const prefix = quiz.valuePrefix || '';
   const wrongShare = typeof quiz.wrong === 'number' ? quiz.wrong : 1;
   const finalQ = quiz.final || null;
-  const finalLabel = theme === 'jeopardy' ? 'Final Jeopardy' : 'Finale';
+  const finalLabel = 'Finale';
 
   const freshFinal = () => ({ step: 'cat', wagers: [], done: [] });
   const defaultTeams = (quiz.teams && quiz.teams.length ? quiz.teams : ['Team 1', 'Team 2']).slice(0, MAX_TEAMS);

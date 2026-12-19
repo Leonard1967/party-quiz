@@ -1,5 +1,6 @@
-// Phone buzzer: pick a team, then one huge BUZZ button.
+// Player page: pick a team, then one huge BUZZ button. Wide screens also show the host's live board above it.
 import { createBuzzerClient } from './buzzer-client.js';
+import { createLiveBoard } from './live-board.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'pq:phone';
@@ -25,6 +26,8 @@ saveMe();
 const vibrate = (p) => navigator.vibrate && navigator.vibrate(p);
 
 let state = null;
+let view = null; // live board sent by the host, null = this mode has none
+let wager = null; // my bet in the open finale
 let buzzedArm = null; // armId of the round in which I pressed
 let vibedArm = null;
 let vibedFirst = null;
@@ -37,15 +40,23 @@ const ROOM_KEY = 'pq:phoneRoom';
 const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
 let client = null;
 
-if (/^[A-Z]{4}$/.test(room)) {
+if (/^[A-Z]{6}$/.test(room)) {
   try {
     localStorage.setItem(ROOM_KEY, room);
   } catch {}
   $('change-room').textContent = room;
-  client = createBuzzerClient(room, () => (joined ? { type: 'hello', role: 'phone', id: me.id, name: me.name } : null));
+  client = createBuzzerClient(room, () => (joined ? { type: 'hello', role: 'phone', id: me.id, name: me.name, nick: me.nick || '' } : null));
   client.onConnection((up, status) => {
+    if (status === 'kicked') return showStep('kicked');
     $('conn').classList.toggle('up', up);
     $('conn-text').textContent = up ? 'Verbunden' : status === 'no-room' ? `Raum ${room} nicht gefunden` : 'Verbinde…';
+  });
+  client.onView((v) => {
+    view = v;
+    if (!view?.card?.final) wager = null;
+    renderLive();
+    renderTeams();
+    renderBuzz();
   });
   client.onState((s) => {
     state = s;
@@ -68,7 +79,7 @@ if (/^[A-Z]{4}$/.test(room)) {
 $('room-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const code = $('room-input').value.trim().toUpperCase();
-  if (/^[A-Z]{4}$/.test(code)) location.search = `?room=${code}`;
+  if (/^[A-Z]{6}$/.test(code)) location.search = `?room=${code}`;
 });
 
 $('change-room').addEventListener('click', (e) => {
@@ -80,7 +91,8 @@ $('change-room').addEventListener('click', (e) => {
 
 function showStep(step) {
   $('step-room').hidden = step !== 'room';
-  $('conn').hidden = step === 'room';
+  $('step-kicked').hidden = step !== 'kicked';
+  $('conn').hidden = step === 'room' || step === 'kicked';
   $('step-name').hidden = step !== 'name';
   $('step-buzz').hidden = step !== 'buzz';
   if (step === 'room') {
@@ -88,12 +100,13 @@ function showStep(step) {
       $('room-input').value = localStorage.getItem(ROOM_KEY) || '';
     } catch {}
   } else if (step === 'name') {
-    $('name-input').value = me.room === room ? me.name : '';
+    $('nick').value = me.nick || '';
     renderTeams();
-  } else {
-    $('me-name').textContent = me.name;
+  } else if (step === 'buzz') {
+    $('me-name').textContent = me.nick ? `${me.nick} (${me.name})` : me.name;
     renderBuzz();
   }
+  renderLive();
 }
 
 function renderTeams() {
@@ -101,7 +114,9 @@ function renderTeams() {
   box.replaceChildren();
   const known = !!state?.teams?.length;
   $('team-wait').hidden = known;
-  $('name-form').hidden = known;
+  if (state) $('team-wait').textContent = waitText();
+  $('pick-lead').textContent = !state ? 'Einen Moment' : !known ? 'Du bist im Raum!' : state.quiz === 'knockout' ? 'Wer bist du?' : 'Welches Team bist du?';
+  $('nick').hidden = state?.quiz === 'knockout'; // there the pick already is the person
   (state?.teams || []).forEach((t, i) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -112,10 +127,19 @@ function renderTeams() {
       b.classList.add('team');
       b.style.setProperty('--team', color);
     }
-    b.addEventListener('click', () => chooseName(t));
+    b.addEventListener('click', () => {
+      takeNick();
+      chooseName(t);
+    });
     box.append(b);
   });
   box.hidden = !box.children.length;
+}
+
+const waitText = () => (state.quiz ? 'Der Host richtet das Spiel gerade ein.' : 'Das Spiel erscheint hier, sobald der Host ein Quiz startet.');
+
+function takeNick() {
+  me.nick = $('nick').value.replace(/\s+/g, ' ').trim().slice(0, 20);
 }
 
 function chooseName(name) {
@@ -129,16 +153,88 @@ function chooseName(name) {
   showStep('buzz');
 }
 
-$('name-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  $('name-input').blur();
-  chooseName($('name-input').value);
-});
-
 $('rename').addEventListener('click', (e) => {
   e.preventDefault();
   showStep('name');
 });
+
+// ---------- Live board and wager ----------
+
+const wide = matchMedia('(min-width: 900px)');
+let drawLive = null;
+
+function renderLive() {
+  const on = !!view?.cats && wide.matches && !$('step-buzz').hidden;
+  $('live').hidden = !on;
+  document.body.classList.toggle('has-live', on);
+  if (on) {
+    drawLive ||= createLiveBoard($('live'), (cell) => client.send({ type: 'wish', cell }));
+    drawLive(view, me);
+  }
+  const final = view?.card?.final;
+  const i = view?.teams?.findIndex((t) => t.name === me.name) ?? -1;
+  const open = !!final && final.phase === 0 && i >= 0;
+  if (open) {
+    const max = Math.max(0, view.teams[i].score);
+    $('wager-input').max = max;
+    $('wager-label').textContent =
+      wager != null ? `Gesetzt: ${wager} (änderbar bis zur Frage)` : final.set[i] ? `Dein Team hat schon gesetzt (0 bis ${max})` : `Einsatz fürs Finale, 0 bis ${max}`;
+  }
+  $('wager').hidden = !open;
+  const ballot = view?.vote?.options.includes(me.name) ? view.vote : null;
+  renderVote(ballot);
+  $('buzz').hidden = open || !!ballot;
+}
+wide.addEventListener('change', renderLive);
+
+// Secret vote (mode "knockout"); my choice can change until the host closes the vote.
+let myVote = null;
+function renderVote(ballot) {
+  $('vote').hidden = !ballot;
+  if (!ballot) { myVote = null; return; }
+  const voted = ballot.voted.includes(me.name);
+  $('vote-text').textContent = voted ? 'Gewählt. Du kannst noch wechseln.' : 'Wer soll ein Leben verlieren?';
+  $('vote-picks').replaceChildren(
+    ...ballot.options.filter((n) => n !== me.name).map((n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = n;
+      b.className = `team${voted && n === myVote ? ' current' : ''}`;
+      b.style.setProperty('--team', view.players.find((p) => p.name === n).color);
+      b.addEventListener('click', () => {
+        if (client.send({ type: 'vote', value: n })) myVote = n;
+      });
+      return b;
+    })
+  );
+}
+
+$('wager').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('wager-input');
+  const value = Math.min(Number(input.max), Math.max(0, Math.floor(Number(input.value) || 0)));
+  if (!client.send({ type: 'wager', value })) return;
+  input.value = wager = value;
+  input.blur();
+  renderLive();
+});
+
+// What a locked buzzer says while a live board is running.
+function lockedText() {
+  if (!state.quiz || !state.teams.length) return ['Gleich geht es los', waitText()];
+  if (!view) return ['Warte auf Freigabe…', ''];
+  if (view.kind === 'knockout') {
+    if (view.asked === me.name) return ['Du bist dran!', 'Antworte laut'];
+    const out = view.players.find((p) => p.name === me.name)?.lives <= 0;
+    return [view.text, out ? 'Du bist raus' : view.sub];
+  }
+  const i = view.teams.findIndex((t) => t.name === me.name);
+  const { card } = view;
+  if (card?.final) return ['Finale', card.final.wagers && i >= 0 ? `Euer Einsatz: ${card.final.wagers[i]}` : ''];
+  if (card) return card.answerer === i ? ['Ihr antwortet!', ''] : ['Warte auf Freigabe…', card.who];
+  if (view.turn !== i) return ['Warte…', `${view.teams[view.turn].name} wählt ein Feld`];
+  return ['Ihr seid am Zug!', wide.matches ? 'Klickt euer Wunschfeld an, der Host bestätigt' : 'Sagt dem Host euer Wunschfeld'];
+}
 
 // ---------- Step 2: buzz ----------
 
@@ -158,7 +254,7 @@ function renderBuzz() {
 
   if (state.status === 'locked') {
     cls = 'locked';
-    main = 'Warte auf Freigabe…';
+    [main, sub] = lockedText();
   } else if (blocked) {
     cls = 'locked';
     main = 'Nicht freigegeben';

@@ -7,7 +7,9 @@ import qrcode from '../vendor/qrcode-generator.mjs';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (sel) => document.querySelectorAll(sel);
-const MODE_LABELS = { turnboard: 'Quiz-Board mit Teams', board: 'Jeopardy/Quizduell-Board', feud: 'Umfrage-Duell' };
+// Categories of the dropdown, in this order.
+const MODE_LABELS = { turnboard: 'Quiz-Board', board: 'Quiz-Board', feud: 'Umfrage-Duell', knockout: 'Wackelkandidat' };
+const created = (q) => (q.created ? new Date(q.created).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'ohne Datum');
 const LAST_PRIVATE_KEY = 'pq:lastPrivate';
 
 const host = createBuzzerHost();
@@ -52,6 +54,26 @@ host.onStatus(({ code, broker }) => {
   $$('.js-new-room').forEach((el) => (el.hidden = broker !== 'taken'));
 });
 $$('.js-new-room').forEach((el) => el.addEventListener('click', () => host.newRoom()));
+$('btn-new-room').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (confirm('Neuen Raum-Code erzeugen? Alle Mitspieler brauchen dann den neuen Link.')) host.newRoom();
+});
+$$('.js-copy').forEach((el) =>
+  el.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText($$('.js-url')[0].textContent);
+      el.textContent = 'Kopiert';
+    } catch {
+      el.textContent = 'Kopieren nicht möglich';
+    }
+    setTimeout(() => (el.textContent = 'Link kopieren'), 1500);
+  })
+);
+
+function kickPlayer(p) {
+  if (confirm(`${p.nick || p.name} rauswerfen?`)) host.kick(p.id);
+}
 
 // ---------- View 1: picker ----------
 
@@ -68,20 +90,22 @@ function selectedEntry() {
 
 function showQuizType() {
   const entry = selectedEntry();
-  $('quiz-type').textContent = entry ? MODE_LABELS[entry.mode] || 'Unbekannter Quiz-Typ' : '';
+  $('quiz-type').textContent = entry ? `${MODE_LABELS[entry.mode] || 'Unbekannter Quiz-Typ'}, erstellt am ${created(entry)}` : '';
 }
 
 function renderSelect(preferred) {
   const keep = preferred ?? select.value;
-  const group = (label, list, kind) => {
+  const groups = [...new Set([...Object.values(MODE_LABELS), 'Andere'])].map((label) => {
     const g = document.createElement('optgroup');
     g.label = label;
-    list.forEach((q, i) => g.append(new Option(q.title, `${kind}:${i}`)));
+    const add = (list, kind, note) =>
+      list.forEach((q, i) => {
+        if ((MODE_LABELS[q.mode] || 'Andere') === label) g.append(new Option(`${q.title}${note} (${created(q)})`, `${kind}:${i}`));
+      });
+    add(privateQuizzes, 'local', ', eigenes Quiz');
+    add(demoQuizzes, 'demo', '');
     return g;
-  };
-  const groups = [];
-  if (demoQuizzes.length) groups.push(group('Demo-Quizze', demoQuizzes, 'demo'));
-  if (privateQuizzes.length) groups.push(group('Eigene Quizze', privateQuizzes, 'local'));
+  }).filter((g) => g.children.length);
   if (groups.length) select.replaceChildren(...groups);
   else select.replaceChildren(new Option('Keine Quizze vorhanden'));
   select.disabled = $('btn-start').disabled = !groups.length;
@@ -145,7 +169,7 @@ $('folder-input').addEventListener('change', async (e) => {
         if (r.startsWith(dir) && r !== rel) assets.set(r.slice(dir.length), g);
       }
       const folder = dir.replace(/\/$/, '').split('/').pop() || 'quiz';
-      found.push({ id: `local-${folder}`, title: String(quiz.title ?? folder), mode: quiz.mode, quiz, assets });
+      found.push({ id: `local-${folder}`, title: String(quiz.title ?? folder), mode: quiz.mode, created: quiz.created || f.lastModified, quiz, assets });
     } catch (err) {
       console.error(`${rel}:`, err);
     }
@@ -195,6 +219,7 @@ function showPicker() {
   unmount();
   $('game').hidden = true;
   $('picker').hidden = false;
+  host.send({ type: 'quiz', mode: null });
   delete document.body.dataset.mode;
   document.title = 'PartyQuiz';
   history.replaceState(null, '', location.pathname + location.search);
@@ -223,6 +248,7 @@ function unmount() {
   m.restore.forEach((fn) => fn());
   m.listeners.forEach(([t, type, fn, opts]) => t.removeEventListener(type, fn, opts));
   m.unsubs.forEach((fn) => fn());
+  host.setView(null);
   document.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
     if (/\/modes\/[^/]+\.css/.test(l.href)) l.remove();
   });
@@ -233,6 +259,27 @@ function unmount() {
   fresh.className = 'root';
   root.replaceWith(fresh);
   root = fresh;
+}
+
+// Reads a picture as a data: URL for the players, big ones scaled down. Players never see the file name
+// (it could give the answer away).
+let imageCount = 0;
+async function loadImage(url) {
+  let blob = await (await fetch(url)).blob();
+  if (blob.size > 250000 && blob.type !== 'image/svg+xml') {
+    const bmp = await createImageBitmap(blob);
+    const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    const c = new OffscreenCanvas(Math.round(bmp.width * k), Math.round(bmp.height * k));
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    blob = await c.convertToBlob({ type: 'image/webp', quality: 0.85 });
+  }
+  const data = await new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+  return { id: ++imageCount, data };
 }
 
 async function startQuiz(quizId, quiz, asset) {
@@ -260,6 +307,12 @@ async function startQuiz(quizId, quiz, asset) {
         return off;
       },
     },
+    // Live board for the players: set(view, image), image(url) -> {id, data}, onPlayer(cb) for wishes, wagers and votes.
+    live: {
+      set: (view, img) => mounted === m && host.setView(view, img),
+      image: loadImage,
+      onPlayer: (cb) => m.unsubs.push(host.onPlayer(cb)),
+    },
     setTeams(names, colors) {
       host.send({ type: 'teams', names: Array.isArray(names) ? names.map(String) : [], colors: Array.isArray(colors) ? colors.map(String) : null });
     },
@@ -267,7 +320,7 @@ async function startQuiz(quizId, quiz, asset) {
   };
   document.body.dataset.mode = String(quiz.mode);
   buzzer.clear(); // no buzzes carry over from the previous quiz
-  if (Array.isArray(quiz.teams)) ctx.setTeams(quiz.teams);
+  host.send({ type: 'quiz', mode: String(quiz.mode) });
   try {
     if (!/^[a-z0-9_-]+$/i.test(String(quiz.mode))) throw new Error(`Unbekannter Modus "${quiz.mode}"`);
     const mod = await import(`../modes/${quiz.mode}.js`);
@@ -349,7 +402,7 @@ host.onState((s) => {
     list.append(li);
   }
 
-  $$('.js-players').forEach((ul) => renderPlayers(ul, s.players));
+  $$('.js-players').forEach((ul) => renderPlayers(ul, s.players, kickPlayer));
 
   // Banner whenever a new player is first in line; sound only for a fresh first buzz.
   const first = s.buzzes[0];
@@ -395,7 +448,7 @@ document.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k === 'f') toggleFullscreen();
   else if (k === 'q' && inGame) toggleQr();
-  else if (k === 'b' && inGame && document.body.dataset.mode !== 'turnboard') buzzer.arm();
+  else if (k === 'b' && inGame && !['turnboard', 'knockout'].includes(document.body.dataset.mode)) buzzer.arm();
   else if (k === 'escape' && !$('qr-overlay').hidden) toggleQr(false);
   else return;
   e.preventDefault();

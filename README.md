@@ -6,36 +6,70 @@ it is a static site, and the phones talk to the host browser directly over WebRT
 
 **Live demo:** https://leonard1967.github.io/party-quiz/ (UI text is German)
 
-| Host screen: board mode | Phone buzzer |
+| Host screen: turnboard mode | Phone buzzer |
 |---|---|
-| ![Board mode on the host screen](docs/screenshots/board.png) | <img src="docs/screenshots/phone.jpg" alt="Phone buzzer" width="220"> |
+| ![Turnboard mode on the host screen](docs/screenshots/board.png) | <img src="docs/screenshots/phone.jpg" alt="Phone buzzer" width="220"> |
+
+| Player's screen on a PC: live board, wishes and buzzer |
+|---|
+| ![Live board on a player's PC](docs/screenshots/player-board.png) |
 
 | Quiz picker with room code and QR | Feud mode |
 |---|---|
 | ![Quiz picker](docs/screenshots/picker.png) | ![Feud mode](docs/screenshots/feud.png) |
 
+| Knockout mode: secret vote |
+|---|
+| ![Knockout mode, vote](docs/screenshots/knockout.png) |
+
 ## How to play
 
 1. Open the site on the PC that drives the TV and pick a quiz.
-2. Players scan the QR code (or open the link and type the 4-letter room code) and pick their
+2. Players scan the QR code (or open the link and type the 6-letter room code) and pick their
    team name.
 3. Open a question: the buzzers unlock automatically (in turnboard mode only for steals after a
    wrong answer). The first phone to buzz wins, the host sees
    the full order with time gaps, scores the answer and moves on.
+
+**Playing online (turnboard mode):** send the link ("Link kopieren"). On a PC every player sees the
+board live, the team on turn clicks the field it wants, the host confirms by opening it, and the
+other teams steal with the space bar. Answers reach the players only when the host reveals them.
+The host can throw players out ("Mitspieler") or create a new room code.
 
 ## Game modes
 
 | Mode | What it is |
 |---|---|
 | **Turnboard** | Turn-based board (used by the "Quiz zwei Boards" quiz): set up teams with names and colours, a rules screen, then teams take turns picking fields. The team on turn answers first against a 45-second timer; after a wrong answer the other teams steal by phone buzzer, and only teams that have not yet answered that field can buzz. Two boards, each with its own wager finale. |
-| **Board** | Jeopardy-style grid of categories × values. Opened fields grey out, answers are revealed on demand, per-team +/− scoring, multiple boards, optional Final round with wagers. Two looks: classic TV blue/gold and a navy/red "Quizduell" theme. |
+| **Board** | Grid of categories × values. Opened fields grey out, answers are revealed on demand, per-team +/− scoring, multiple boards, optional Final round with wagers. Two colour themes: blue/gold and navy/red. |
 | **Feud** | Survey-duel board ("we asked 100 people…"): top answers with points, reveal in any order, strikes, round pot, and a two-player finale with an answer picker. |
+| **Knockout** | "Wackelkandidat", 3 to 7 players with lives: questions in turn, then a secret vote on the players' own devices decides who loses a life. A tie goes to a buzzer question, the last two play a final. |
 
-Every quiz is one JSON file plus optional images, so a new quiz needs no code. Two original
-quizzes ship with the site ("Quiz zwei Boards" and a feud demo); your own quizzes can stay on
-your disk and are loaded with
-**"Eigenes Quiz laden (Ordner)"** — they are read in the browser and never uploaded.
-The file format is described in [CONTRACT.md](CONTRACT.md#quiz-files).
+The bundled survey quizzes use made-up points, not a real survey.
+
+## Quiz format
+
+Every quiz is a folder with one `quiz.json` plus optional images in `img/`, so a new quiz needs no
+code. Five original quizzes ship with the site. Your own can stay on your disk: load the folder with
+**"Eigenes Quiz laden (Ordner)"**. It is read in the browser and never uploaded.
+
+A minimal survey quiz:
+
+```json
+{
+  "title": "Mein Quiz",
+  "created": "2026-12-19",
+  "mode": "feud",
+  "teams": ["Team Rot", "Team Blau"],
+  "rounds": [
+    { "q": "Nenne etwas, das man auf eine Party mitbringt",
+      "answers": [{ "text": "Getränke", "points": 60 }, { "text": "Chips", "points": 40 }] }
+  ]
+}
+```
+
+`mode` is `turnboard`, `board`, `feud` or `knockout`. All fields of every mode are described in
+[CONTRACT.md](CONTRACT.md#quiz-files).
 
 ## Tech
 
@@ -65,7 +99,7 @@ public/            the whole site (deployed as-is)
   index.html       host app: quiz picker + game shell
   phone.html       phone buzzer
   js/              shell, PeerJS host/client, sounds
-  modes/           one module per game mode (turnboard, board, feud)
+  modes/           one module per game mode (turnboard, board, feud, knockout)
   quizzes/         bundled quizzes + index.json
   vendor/          PeerJS and qrcode-generator (MIT)
 tools/             local dev server and one-off importers for older quiz decks
@@ -75,6 +109,6 @@ tools/             local dev server and one-off importers for older quiz decks
 
 Bundled libraries keep their own licenses (see `public/vendor/*.LICENSE`).
 
-Image credits in "Quiz zwei Boards": Irish Coffee photo: Foto: Marler, Wikimedia Commons
+Image credits in "Quiz zwei Boards" and "Quiz zwei Boards 2": Irish Coffee photo: Foto: Marler, Wikimedia Commons
 (commons.wikimedia.org/wiki/File:Irish_Coffee.jpg), Lizenz CC BY-SA 3.0, zugeschnitten. The flags
 and country outlines are public domain (Wikimedia Commons / Natural Earth).

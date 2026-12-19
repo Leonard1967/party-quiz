@@ -3,33 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0f24">
+  <meta name="theme-color" content="#121214">
   <meta name="mobile-web-app-capable" content="yes">
   <title>PartyQuiz Buzzer</title>
+  <link rel="stylesheet" href="modes/turnboard.css">
   <link rel="stylesheet" href="css/phone.css">
 </head>
 <body>
   <div id="conn" class="conn"><span class="dot"></span><span id="conn-text">Verbinde…</span></div>
 
   <section id="step-room" class="step-name" hidden>
-    <h1>PartyQuiz</h1>
+    <h1>Party<b>Quiz</b></h1>
     <p class="lead">Raum-Code vom Bildschirm eingeben</p>
     <form id="room-form" class="name-form" autocomplete="off">
-      <input id="room-input" type="text" maxlength="4" placeholder="CODE" autocapitalize="characters" enterkeyhint="go" class="code-input">
+      <input id="room-input" type="text" maxlength="6" placeholder="CODE" autocapitalize="characters" enterkeyhint="go" class="code-input">
       <button type="submit">Los</button>
     </form>
   </section>
 
   <section id="step-name" class="step-name" hidden>
-    <h1>PartyQuiz</h1>
-    <p class="lead">Welches Team bist du?</p>
-    <p id="team-wait" class="wait">Warte auf Teams vom Host…</p>
+    <h1>Party<b>Quiz</b></h1>
+    <p class="lead" id="pick-lead">Wer bist du?</p>
+    <input id="nick" class="nick" type="text" maxlength="20" placeholder="Dein Name (optional)" autocomplete="off">
+    <p id="team-wait" class="wait">Verbinde…</p>
     <div id="team-picks" class="team-picks"></div>
-    <form id="name-form" class="name-form" autocomplete="off">
-      <input id="name-input" type="text" maxlength="30" placeholder="Teamname" enterkeyhint="go">
-      <button type="submit">Beitreten</button>
-    </form>
   </section>
+
+  <section id="step-kicked" class="step-name" hidden>
+    <h1>Party<b>Quiz</b></h1>
+    <p class="lead">Du wurdest aus dieser Runde entfernt.</p>
+  </section>
+
+  <div id="live" class="live" hidden></div>
 
   <section id="step-buzz" class="step-buzz" hidden>
     <div class="me"><span id="me-name"></span> · <a href="#" id="rename">Team ändern</a> · Raum <a href="#" id="change-room"></a></div>
@@ -37,6 +42,12 @@
       <span id="buzz-main" class="buzz-main">Warte auf Freigabe…</span>
       <span id="buzz-sub" class="buzz-sub"></span>
     </button>
+    <div id="vote" class="vote" hidden><p id="vote-text" class="lead"></p><div id="vote-picks" class="team-picks"></div></div>
+    <form id="wager" class="name-form wager" autocomplete="off" hidden>
+      <label for="wager-input" id="wager-label"></label>
+      <input id="wager-input" type="number" inputmode="numeric" min="0" value="0">
+      <button type="submit">Setzen</button>
+    </form>
     <p id="key-hint" class="key-hint" hidden>Leertaste = Buzzer</p>
   </section>
 

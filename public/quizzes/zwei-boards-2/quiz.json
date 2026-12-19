@@ -1,0 +1,650 @@
+{
+  "title": "Quiz zwei Boards 2",
+  "created": "2026-12-19",
+  "mode": "turnboard",
+  "teams": [
+    "Team 1",
+    "Team 2"
+  ],
+  "timer": 45,
+  "wrong": 0.5,
+  "rules": [
+    "Die Teams sind **reihum am Zug** und wählen ein Feld.",
+    "Pro Antwort habt ihr **45 Sekunden**, ein Timer läuft mit.",
+    "Das Team am Zug antwortet zuerst.",
+    "- **Richtig:** volle Punkte.",
+    "- **Falsch:** minus halber Wert, dann dürfen die anderen Teams klauen.",
+    "**Klauen:** Wer zuerst auf dem Handy buzzert, antwortet. Wer falsch lag, darf bei dieser Frage nicht mehr buzzern; die übrigen Teams können weiter klauen.",
+    "- **Richtig:** volle Punkte.",
+    "- **Falsch:** minus halber Wert.",
+    "**Schätzfragen:** Das Team am Zug schätzt zuerst. Richtig ist alles, was höchstens 10 % neben der Lösung liegt.",
+    "Jedes Feld kann nur **einmal** gespielt werden.",
+    "Am Ende jedes Boards gibt es ein **Finale:** jedes Team setzt 0 bis zu seinem Punktestand, richtig plus Einsatz, falsch minus Einsatz."
+  ],
+  "boards": [
+    {
+      "name": "Board 1",
+      "categories": [
+        {
+          "name": "Körper",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Wie viele Zähne hat ein Erwachsener, wenn alle Weisheitszähne da sind?",
+              "a": "32",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welches ist das größte Organ des Menschen?",
+              "a": "Die Haut",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "In welchem Körperteil sitzt der kleinste Knochen des Menschen?",
+              "a": "Im Ohr (der Steigbügel)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Beim Arzt heißt es „Singultus“. Was hast du?",
+              "a": "Schluckauf",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Tierrekorde",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Welches ist das größte Tier, das je gelebt hat?",
+              "a": "Der Blauwal",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welcher Vogel legt die größten Eier?",
+              "a": "Der Strauß",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Welches Tier hat drei Herzen und blaues Blut?",
+              "a": "Der Oktopus (Tintenfisch zählt auch)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Welches Tier macht würfelförmige Haufen?",
+              "a": "Der Wombat",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Falsche Flagge",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was stimmt an dieser Flagge nicht?",
+              "a": "Reihenfolge falsch: richtig ist Schwarz, Rot, Gold",
+              "qImg": "img/wrong_de.svg",
+              "aImg": "img/right_de.svg",
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Was stimmt an dieser Flagge nicht?",
+              "a": "Farben vertauscht: Japan hat einen roten Kreis auf Weiß",
+              "qImg": "img/wrong_jp.svg",
+              "aImg": "img/right_jp.svg",
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Was stimmt an dieser Flagge nicht?",
+              "a": "Das Kreuz von Schweden sitzt weiter links, nicht in der Mitte",
+              "qImg": "img/wrong_se.svg",
+              "aImg": "img/right_se.svg",
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Was stimmt an dieser Flagge nicht?",
+              "a": "Die Flagge der Schweiz ist quadratisch",
+              "qImg": "img/wrong_ch.svg",
+              "aImg": "img/right_ch.svg",
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Süßkram",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was ist neben Zucker die Hauptzutat von Marzipan?",
+              "a": "Mandeln",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welche deutsche Stadt ist für ihr Marzipan berühmt?",
+              "a": "Lübeck",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Wofür steht der Name Haribo?",
+              "a": "Hans Riegel, Bonn",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Wonach schmeckte der grüne Goldbär von Haribo bis 2007?",
+              "a": "Erdbeere (seitdem Apfel, die Erdbeere ist jetzt hellrot)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Sprachen",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was heißt „Hakuna Matata“?",
+              "a": "Es gibt keine Probleme (Keine Sorgen zählt auch)",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Was heißt „Déjà-vu“ wörtlich?",
+              "a": "Schon gesehen",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Du bestellst in Spanien „una caña“. Was bekommst du?",
+              "a": "Ein kleines Bier vom Fass",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "„Karaoke“ ist Japanisch. Was heißt es wörtlich?",
+              "a": "Leeres Orchester",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Umständlich erklärt",
+          "note": "Was wird hier beschrieben?",
+          "questions": [
+            {
+              "value": 250,
+              "q": "„Textile Fußhülle, von der nach dem Waschen grundsätzlich nur eine übrig bleibt“",
+              "a": "Socke",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Kleidung",
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "„Kalter Schrank, den man alle zehn Minuten öffnet, um zu prüfen, ob inzwischen etwas Neues drin ist“",
+              "a": "Kühlschrank",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Küche",
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "„Tragbares Dach, das man ausschließlich an trockenen Tagen dabeihat“",
+              "a": "Regenschirm",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Unterwegs",
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "„Lärmgerät, das man abends freiwillig einstellt und morgens dafür hasst“",
+              "a": "Wecker",
+              "qImg": null,
+              "aImg": null,
+              "hint": "Hinweis: Schlafzimmer",
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        }
+      ],
+      "final": {
+        "category": "Zeitreise",
+        "q": "Was gab es zuerst: die Universität Oxford oder das Reich der Azteken?",
+        "a": "Die Universität Oxford (Unterricht seit etwa 1096, die Azteken-Hauptstadt entstand erst um 1325)",
+        "qImg": null,
+        "aImg": null
+      }
+    },
+    {
+      "name": "Board 2",
+      "categories": [
+        {
+          "name": "Weltraum",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Welcher Planet heißt auch der Rote Planet?",
+              "a": "Mars",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Welcher Planet ist der größte in unserem Sonnensystem?",
+              "a": "Jupiter",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Wie lange braucht das Licht von der Sonne bis zur Erde ungefähr?",
+              "a": "Etwa 8 Minuten",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Welcher Planet braucht für eine Drehung um sich selbst länger als für eine Runde um die Sonne?",
+              "a": "Die Venus",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Umriss",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Chile",
+              "qImg": "img/outline_chile.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Vietnam",
+              "qImg": "img/outline_vietnam.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Kroatien",
+              "qImg": "img/outline_croatia.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Was ist das für ein Umriss?",
+              "a": "Finnland",
+              "qImg": "img/outline_finland.svg",
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Schätzfragen",
+          "note": "Richtig ist alles, was höchstens 10 % daneben liegt.",
+          "questions": [
+            {
+              "value": 100,
+              "q": "Wie viele Tasten hat ein normales Klavier?",
+              "a": "88",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 80 bis 96",
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Wie hoch ist der Eiffelturm mit Antenne, in Metern?",
+              "a": "330 m",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 297 bis 363 m",
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Wie hoch ist der Berliner Fernsehturm, in Metern?",
+              "a": "368 m",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 332 bis 404 m",
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Wie lang ist der Äquator, in Kilometern?",
+              "a": "ca. 40.075 km",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": "gilt von 36.068 bis 44.082 km",
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Marken",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Aus welchem Land kommt IKEA?",
+              "a": "Schweden",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Aus welchem Land kommt Nokia?",
+              "a": "Finnland",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "LEGO kommt vom dänischen „leg godt“. Was heißt das?",
+              "a": "Spiel gut",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Nintendo gibt es seit 1889. Was hat die Firma damals hergestellt?",
+              "a": "Spielkarten",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Kinderzimmer",
+          "note": null,
+          "questions": [
+            {
+              "value": 100,
+              "q": "Was verliert Aschenputtel auf der Treppe?",
+              "a": "Einen Schuh",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 200,
+              "q": "Was ist die Lieblingssüßigkeit von Benjamin Blümchen?",
+              "a": "Zuckerstückchen",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 300,
+              "q": "Wie heißt der Besen von Bibi Blocksberg?",
+              "a": "Kartoffelbrei",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            },
+            {
+              "value": 500,
+              "q": "Wie heißt das Pferd von Pippi Langstrumpf?",
+              "a": "Kleiner Onkel",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": null,
+              "credit": null
+            }
+          ]
+        },
+        {
+          "name": "Musik erraten",
+          "note": null,
+          "questions": [
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Dancing Queen“ von ABBA",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Dancing Queen“ von ABBA",
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Wonderwall“ von Oasis",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Wonderwall“ von Oasis",
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Atemlos durch die Nacht“ von Helene Fischer",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Atemlos durch die Nacht“ von Helene Fischer",
+              "credit": null
+            },
+            {
+              "value": 250,
+              "q": "Leo singt vor: Welcher Song ist das?",
+              "a": "„Mr. Brightside“ von The Killers",
+              "qImg": null,
+              "aImg": null,
+              "hint": null,
+              "range": null,
+              "song": "„Mr. Brightside“ von The Killers",
+              "credit": null
+            }
+          ]
+        }
+      ],
+      "final": {
+        "category": "Hauptstädte",
+        "q": "Welche Hauptstadt eines unabhängigen Staates liegt am weitesten im Norden?",
+        "a": "Reykjavík (Island)",
+        "qImg": null,
+        "aImg": null
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@
   <!-- View 1: quiz picker -->
   <main id="picker" class="picker">
     <section class="left">
-      <h1>PartyQuiz</h1>
+      <h1>Party<b>Quiz</b></h1>
       <div class="card">
         <label class="label" for="quiz-select">Quiz auswählen</label>
         <div class="pick-row">
@@ -23,7 +23,7 @@
       <div class="card">
         <span class="label">Eigenes Quiz</span>
         <p class="explain">
-          Wähle einen Ordner mit einer <code>quiz.json</code> (Format siehe README) und optional einem
+          Wähle einen Ordner mit einer <code>quiz.json</code> (<a href="https://github.com/Leonard1967/party-quiz#quiz-format" target="_blank" rel="noopener">Format siehe README</a>) und optional einem
           Unterordner <code>img/</code> mit den Bildern. Ein Ordner mit mehreren Quiz-Ordnern geht auch.
           Die Dateien bleiben auf diesem Rechner.
         </p>
@@ -37,10 +37,11 @@
       </div>
     </section>
     <aside class="right">
-      <h2>Handys: QR-Code scannen</h2>
+      <h2>Mitspielen</h2>
       <div class="qr js-qr"></div>
-      <div class="room-line">Raum-Code <span class="room-code js-room">····</span></div>
+      <div class="room-line">Raum-Code <span class="room-code js-room">······</span></div>
       <div class="phone-url js-url"></div>
+      <button type="button" class="copy-btn js-copy">Link kopieren</button>
       <div class="broker js-broker"></div>
       <button type="button" class="new-room js-new-room" hidden>Neuer Code</button>
       <h3>Verbunden <span id="player-count" class="count">0</span></h3>
@@ -55,7 +56,7 @@
       <nav>
         <span class="tb-room">Raum <b class="js-room">····</b> <span class="tb-dot js-broker-dot"></span></span>
         <button class="tb-btn" id="btn-back" type="button">Quiz wechseln</button>
-        <button class="tb-btn" id="btn-qr" type="button">Handys verbinden <kbd>Q</kbd></button>
+        <button class="tb-btn" id="btn-qr" type="button">Mitspieler <kbd>Q</kbd></button>
         <button class="tb-btn" id="btn-fs" type="button">Vollbild <kbd>F</kbd></button>
       </nav>
     </header>
@@ -82,11 +83,12 @@
 
   <div id="qr-overlay" class="qr-overlay" hidden>
     <div class="qr-box">
-      <h2>Handys: QR-Code scannen</h2>
+      <h2>Mitspielen: QR-Code oder Link</h2>
       <div class="qr js-qr"></div>
-      <div class="room-line">Raum-Code <span class="room-code js-room">····</span></div>
+      <div class="room-line">Raum-Code <span class="room-code js-room">······</span></div>
       <div class="phone-url js-url"></div>
       <div class="broker js-broker"></div>
+      <div><button type="button" class="copy-btn js-copy">Link kopieren</button> <button type="button" class="new-room" id="btn-new-room">Neuer Raum-Code</button></div>
       <h3>Verbunden</h3>
       <ul class="players js-players"></ul>
       <p class="hint">Schließen: Q oder Klick</p>

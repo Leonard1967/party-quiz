@@ -1,5 +1,6 @@
 {
-  "title": "Demo: Umfrage-Duell",
+  "title": "Umfrage-Duell: Alltag",
+  "created": "2026-12-02",
   "mode": "feud",
   "teams": ["Team Rot", "Team Blau"],
   "rounds": [

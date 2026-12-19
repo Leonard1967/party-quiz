@@ -1,0 +1,61 @@
+/* Mode "knockout" (Wackelkandidat): dark grey and dark red look. Sizes in container units of .ko (cqh/cqw). */
+
+.ko {
+  --red: #8f1420; --red-l: #d0384a; --tile: #2a2a2f; --line: #7a7a84; --dark: #161618; --ink: #f4f2f0;
+  position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; user-select: none;
+  display: flex; flex-direction: column; gap: 2cqh; padding: 1.5cqh 2cqw;
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, Arial, sans-serif; font-weight: 700; color: var(--ink);
+  background: linear-gradient(180deg, #1a1a1d 0%, #0e0e10 100%);
+}
+.ko *, .ko *::before, .ko *::after { box-sizing: border-box; }
+:where(.ko) button, :where(.ko) select { font: inherit; color: inherit; cursor: pointer; }
+.ko.setup > :not(.ko-layer) { visibility: hidden; }
+.ko-layer { position: absolute; inset: 0; z-index: 10; }
+.ko-layer:empty { display: none; }
+
+.ko-head { flex: none; display: flex; align-items: center; height: 9cqh; }
+.ko-tools { flex: 1; display: flex; gap: .6cqw; }
+.ko-tools.right { justify-content: flex-end; }
+.ko-logo { font-size: 5.6cqh; font-weight: 900; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.ko-logo b { font-weight: inherit; background: var(--red); border-radius: .14em; padding: 0 .16em .06em; margin-left: .08em; }
+.ko-round { font-size: 3cqh; text-transform: uppercase; }
+
+.ko-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4cqh; text-align: center; }
+.ko-for { font-size: 3.4cqh; color: var(--fg); background: var(--tc); border-radius: .8cqh; padding: .6cqh 2cqw; }
+.ko-q { font-size: 5.6cqh; line-height: 1.2; max-width: 84cqw; }
+.ko-sub { font-size: 2.8cqh; color: #c4c2c6; font-weight: 600; }
+.ko-answer { font-size: 5cqh; background: var(--red); border-radius: 1cqh; padding: .6cqh 2cqw 1cqh; max-width: 84cqw; }
+.ko-answer.hidden { visibility: hidden; }
+.ko-winner { font-size: 14cqh; line-height: 1.1; color: var(--tc); }
+.ko-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1cqw; }
+
+.ko-btn { background: var(--dark); border: 2px solid var(--line); border-radius: .8cqh; padding: 1.3cqh 2.2cqw; font-size: 2.6cqh; }
+.ko-btn.small { font-size: 1.7cqh; padding: .8cqh 1.2cqw; }
+.ko-btn.red { background: var(--red); border-color: var(--red-l); }
+.ko-btn.ok { background: #1c7c46; border-color: #35c477; }
+.ko-btn.who { border: 3px solid var(--tc); }
+.ko-btn:hover { filter: brightness(1.25); }
+.ko-btn:disabled { opacity: .35; filter: none; cursor: default; }
+
+.ko-voters { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2cqw; }
+.ko-voter { width: 20cqw; display: flex; flex-direction: column; align-items: center; gap: .8cqh; background: var(--tile); border: 3px solid var(--tc); border-radius: 1cqh; padding: 1.4cqh 1cqw; font-size: 2.4cqh; }
+.ko-voter select { width: 100%; background: var(--dark); border: 2px solid var(--line); border-radius: .8cqh; padding: .6cqh .6cqw; font-size: 2.2cqh; }
+.ko-voter select.secret:not(:focus) { color: transparent; }
+.ko-state { font-size: 1.9cqh; color: #c4c2c6; font-weight: 600; }
+
+.ko-tally { display: flex; flex-direction: column; gap: 1cqh; width: 70cqw; }
+.ko-bar { display: grid; grid-template-columns: 22cqw 6cqw 1fr; align-items: center; text-align: left; gap: 1cqw; background: var(--tile); border: 2px solid var(--line); border-left: 1cqw solid var(--tc); border-radius: .8cqh; padding: .8cqh 1.2cqw; font-size: 2.8cqh; }
+.ko-bar.top { background: var(--red); border-color: var(--red-l); border-left-color: var(--tc); }
+.ko-count { font-size: 4cqh; text-align: center; }
+.ko-from { font-size: 2.2cqh; font-weight: 600; }
+
+.ko-players { flex: none; display: flex; gap: 1cqw; height: 17cqh; }
+.ko-player { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4cqh; background: var(--dark); border: 3px solid var(--tc); border-radius: .8cqh; padding: .6cqh; }
+.ko-player.active { background: color-mix(in srgb, var(--tc) 32%, var(--dark)); box-shadow: 0 0 2.2cqh var(--tc); }
+.ko-player.out { opacity: .4; border-color: var(--line); }
+.ko-name { max-width: 100%; font-size: 2.6cqh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ko-lives { font-size: 3cqh; line-height: 1; color: #ff5d6c; }
+.ko-marks { min-height: 2.6cqh; font-size: 2.2cqh; line-height: 1.2; }
+.ko-marks span { margin: 0 .2cqw; }
+.ko-marks .ok { color: #4fdc8f; }
+.ko-marks .no { color: #ff7a85; }

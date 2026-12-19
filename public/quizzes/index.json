@@ -1,4 +1,7 @@
 [
-  {"id": "zwei-boards", "title": "Quiz zwei Boards", "mode": "turnboard", "path": "quizzes/zwei-boards/"},
-  {"id": "demo-feud", "title": "Demo: Umfrage-Duell", "mode": "feud", "path": "quizzes/demo-feud/"}
+  {"id": "zwei-boards-2", "title": "Quiz zwei Boards 2", "mode": "turnboard", "created": "2026-12-19", "path": "quizzes/zwei-boards-2/"},
+  {"id": "zwei-boards", "title": "Quiz zwei Boards", "mode": "turnboard", "created": "2026-12-17", "path": "quizzes/zwei-boards/"},
+  {"id": "umfrage-peinlich", "title": "Umfrage-Duell: Peinlich, aber wahr", "mode": "feud", "created": "2026-12-19", "path": "quizzes/umfrage-peinlich/"},
+  {"id": "umfrage-alltag", "title": "Umfrage-Duell: Alltag", "mode": "feud", "created": "2026-12-02", "path": "quizzes/umfrage-alltag/"},
+  {"id": "wackelkandidat", "title": "Wackelkandidat: Schulhofwissen", "mode": "knockout", "created": "2026-12-19", "path": "quizzes/wackelkandidat/"}
 ]

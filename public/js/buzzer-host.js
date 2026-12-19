@@ -2,18 +2,25 @@
 // Needs vendor/peerjs.min.js loaded as a classic script (global Peer).
 
 const CODE_CHARS = 'ACDEFHJKMNPRTUVWXY'; // no I/O/L/B/S/Z/G look-alikes
+const CODE_LEN = 6;
+const IMG_CHUNK = 12000; // PeerJS rejects JSON messages above ~16 KB
 const ROOM_KEY = 'pq:room';
 const HEARTBEAT_MS = 2000;
 const TIMEOUT_MS = 7000;
 const RECLAIM_MS = 15000;
 
-const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => CODE_CHARS[b % CODE_CHARS.length]).join('');
+const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(CODE_LEN)), (b) => CODE_CHARS[b % CODE_CHARS.length]).join('');
 const cleanStr = (s, max) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
 export function createBuzzerHost() {
   const stateCbs = new Set();
   const statusCbs = new Set();
+  const playerCbs = new Set(); // wishes, wagers and votes from players
   const conns = new Set(); // open DataConnections
+  const banned = new Set(); // player ids thrown out by the host
+  let view = null; // live board for the players (built by the mode), null = none
+  let viewAt = 0;
+  let image = null; // {id, data} picture of the open question as a data: URL
   const state = {
     status: 'locked',
     buzzes: [], // [{id, t}] t = performance.now() at arrival
@@ -21,6 +28,7 @@ export function createBuzzerHost() {
     armId: Date.now(), // time-based start so a host reload never reuses an old armId; extra field: lets phones tell a new arm from a "next"
     players: new Map(), // id -> {id, name, conns}
     teams: [],
+    quiz: null, // mode of the open quiz, null while the host is still choosing
     colors: null, // hex per team (aligned with teams) or null
     eligible: null, // team names allowed to buzz in the current arm, or null = everyone
   };
@@ -33,8 +41,9 @@ export function createBuzzerHost() {
       type: 'state',
       status: state.status,
       buzzes: state.buzzes.map((b) => ({ id: b.id, name: state.players.get(b.id)?.name ?? '?', ms: Math.round(b.t - t0) })),
-      players: [...state.players.values()].map((p) => ({ id: p.id, name: p.name, connected: p.conns > 0 })),
+      players: [...state.players.values()].map((p) => ({ id: p.id, name: p.name, nick: p.nick, connected: p.conns > 0 })),
       teams: state.teams,
+      quiz: state.quiz,
       colors: state.colors,
       eligible: state.eligible,
       armId: state.armId,
@@ -55,6 +64,34 @@ export function createBuzzerHost() {
     stateCbs.forEach((cb) => cb(s));
   }
 
+  // Live board: only joined players get it. The picture goes first, in chunks, once per connection.
+  function sendView(conn) {
+    if (!conn.playerId) return;
+    let v = view;
+    const t = v?.card?.timer;
+    if (t?.running) {
+      const left = Math.max(0, t.left - (performance.now() - viewAt) / 1000);
+      v = { ...v, card: { ...v.card, timer: { ...t, left } } };
+    }
+    if (image && v?.card?.img === image.id && conn.imageId !== image.id) {
+      conn.imageId = image.id;
+      const n = Math.ceil(image.data.length / IMG_CHUNK);
+      for (let i = 0; i < n; i++) sendTo(conn, { type: 'img', id: image.id, i, d: image.data.slice(i * IMG_CHUNK, (i + 1) * IMG_CHUNK) });
+    }
+    sendTo(conn, { type: 'view', view: v });
+  }
+
+  function dismiss(conn) {
+    sendTo(conn, { type: 'kicked' });
+    detach(conn);
+    setTimeout(() => {
+      conn.gone();
+      try {
+        conn.close();
+      } catch {}
+    }, 500);
+  }
+
   function detach(conn) {
     const p = conn.playerId && state.players.get(conn.playerId);
     if (p) p.conns = Math.max(0, p.conns - 1);
@@ -66,8 +103,10 @@ export function createBuzzerHost() {
     if (msg.type === 'hello' && msg.role === 'phone') {
       const id = cleanStr(msg.id, 64);
       if (!id) return;
+      if (banned.has(id)) return dismiss(conn);
       const name = cleanStr(msg.name, 30) || 'Spieler';
-      if (conn.playerId !== id) {
+      const isNew = conn.playerId !== id;
+      if (isNew) {
         detach(conn);
         let p = state.players.get(id);
         if (!p) state.players.set(id, (p = { id, name, conns: 0 }));
@@ -75,7 +114,10 @@ export function createBuzzerHost() {
         conn.playerId = id;
       }
       state.players.get(id).name = name;
-      return broadcast();
+      state.players.get(id).nick = cleanStr(msg.nick, 20);
+      broadcast();
+      if (isNew) sendView(conn);
+      return;
     }
     if (msg.type === 'buzz') {
       const id = conn.playerId;
@@ -84,7 +126,11 @@ export function createBuzzerHost() {
       state.buzzedThisArm.add(id);
       state.buzzes.push({ id, t: now });
       if (state.status === 'armed') state.status = 'taken';
-      broadcast();
+      return broadcast();
+    }
+    if (['wish', 'wager', 'vote'].includes(msg.type) && conn.playerId) {
+      const p = state.players.get(conn.playerId);
+      playerCbs.forEach((cb) => cb({ type: msg.type, id: p.id, name: p.name, cell: msg.cell, value: msg.value }));
     }
   }
 
@@ -120,6 +166,10 @@ export function createBuzzerHost() {
         state.colors = colors ? pairs.map(([, c]) => c) : null;
         break;
       }
+      case 'quiz':
+        state.quiz = msg.mode || null;
+        if (!state.quiz) state.teams = [];
+        break;
       default:
         return false;
     }
@@ -133,7 +183,7 @@ export function createBuzzerHost() {
   try {
     code = localStorage.getItem(ROOM_KEY);
   } catch {}
-  if (!code || !new RegExp(`^[${CODE_CHARS}]{4}$`).test(code)) code = newCode();
+  if (!code || !new RegExp(`^[${CODE_CHARS}]{${CODE_LEN}}$`).test(code)) code = newCode();
 
   let peer = null;
   let broker = 'connecting'; // connecting | open | offline | taken
@@ -239,6 +289,24 @@ export function createBuzzerHost() {
       stateCbs.add(cb);
       cb(snapshot());
       return () => stateCbs.delete(cb);
+    },
+    setView(v, img = null) {
+      view = v;
+      image = img;
+      viewAt = performance.now();
+      for (const c of conns) sendView(c);
+    },
+    onPlayer(cb) {
+      playerCbs.add(cb);
+      return () => playerCbs.delete(cb);
+    },
+    kick(id) {
+      banned.add(id);
+      for (const c of [...conns]) if (c.playerId === id) dismiss(c);
+      state.players.delete(id);
+      state.buzzes = state.buzzes.filter((b) => b.id !== id);
+      if (state.status === 'taken' && !state.buzzes.length) state.status = 'armed';
+      broadcast();
     },
     onStatus(cb) {
       statusCbs.add(cb);

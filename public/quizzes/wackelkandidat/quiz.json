@@ -1,0 +1,1162 @@
+{
+  "title": "Wackelkandidat: Schulhofwissen",
+  "created": "2026-12-19",
+  "mode": "knockout",
+  "lives": 2,
+  "perRound": 2,
+  "questions": [
+    {
+      "q": "Wie viele Tage hat ein Schaltjahr?",
+      "a": "366"
+    },
+    {
+      "q": "Welche Farbe entsteht aus Blau und Gelb?",
+      "a": "Grün"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Italien?",
+      "a": "Rom"
+    },
+    {
+      "q": "Wie viele Bundesländer hat Deutschland?",
+      "a": "16"
+    },
+    {
+      "q": "Welcher Monat hat die wenigsten Tage?",
+      "a": "Februar"
+    },
+    {
+      "q": "Was ist 7 mal 8?",
+      "a": "56"
+    },
+    {
+      "q": "Wie heißt das Gegenteil von „konkav“?",
+      "a": "Konvex",
+      "hard": true
+    },
+    {
+      "q": "In welcher Himmelsrichtung geht die Sonne unter?",
+      "a": "Im Westen"
+    },
+    {
+      "q": "Welcher Fluss fließt durch Köln?",
+      "a": "Der Rhein"
+    },
+    {
+      "q": "Wie viele Minuten haben zwei Stunden?",
+      "a": "120"
+    },
+    {
+      "q": "Wie heißt das Baby vom Pferd?",
+      "a": "Fohlen"
+    },
+    {
+      "q": "Auf welchem Kontinent liegt Ägypten?",
+      "a": "Afrika"
+    },
+    {
+      "q": "Wie viele Nullen hat eine Million?",
+      "a": "Sechs"
+    },
+    {
+      "q": "Welches Metall ist bei Zimmertemperatur flüssig?",
+      "a": "Quecksilber",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Spieler einer Fußballmannschaft stehen beim Anpfiff auf dem Feld?",
+      "a": "11"
+    },
+    {
+      "q": "Woraus wird Käse gemacht?",
+      "a": "Aus Milch"
+    },
+    {
+      "q": "Wie heißt der höchste Berg Deutschlands?",
+      "a": "Zugspitze"
+    },
+    {
+      "q": "Bei wie viel Grad Celsius kocht Wasser auf Meereshöhe?",
+      "a": "100 Grad"
+    },
+    {
+      "q": "Wie viele Zentimeter hat ein Meter?",
+      "a": "100"
+    },
+    {
+      "q": "Was trinkt ein Vampir?",
+      "a": "Blut"
+    },
+    {
+      "q": "Welcher Planet ist der Sonne am nächsten?",
+      "a": "Merkur",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Arme hat ein Oktopus?",
+      "a": "8"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Spanien?",
+      "a": "Madrid"
+    },
+    {
+      "q": "Wer malte die Mona Lisa?",
+      "a": "Leonardo da Vinci"
+    },
+    {
+      "q": "In welcher Stadt steht das Kolosseum?",
+      "a": "In Rom"
+    },
+    {
+      "q": "Wie viele Buchstaben hat das Alphabet ohne Umlaute und ß?",
+      "a": "26"
+    },
+    {
+      "q": "Welches Tier ist das Wappentier Deutschlands?",
+      "a": "Der Adler"
+    },
+    {
+      "q": "Wie nennt man ein Dreieck mit drei gleich langen Seiten?",
+      "a": "Gleichseitig"
+    },
+    {
+      "q": "Was ist ein Viertel von 100?",
+      "a": "25"
+    },
+    {
+      "q": "Welche Farbe hat ein Smaragd?",
+      "a": "Grün"
+    },
+    {
+      "q": "Welches Meer liegt zwischen Europa und Afrika?",
+      "a": "Das Mittelmeer"
+    },
+    {
+      "q": "Wie heißt die Währung in Japan?",
+      "a": "Yen"
+    },
+    {
+      "q": "Wie viele Saiten hat eine normale Gitarre?",
+      "a": "6"
+    },
+    {
+      "q": "Wer bringt in Deutschland am 6. Dezember Süßigkeiten?",
+      "a": "Der Nikolaus"
+    },
+    {
+      "q": "Welches Land hat die Form eines Stiefels?",
+      "a": "Italien"
+    },
+    {
+      "q": "Was misst man mit einem Thermometer?",
+      "a": "Die Temperatur"
+    },
+    {
+      "q": "Wie viele Ringe hat das olympische Zeichen?",
+      "a": "5"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Österreich?",
+      "a": "Wien"
+    },
+    {
+      "q": "Was ist schwerer: ein Kilo Federn oder ein Kilo Eisen?",
+      "a": "Beides ist gleich schwer"
+    },
+    {
+      "q": "Wie viele Monate haben 28 Tage?",
+      "a": "Alle zwölf, jeder Monat hat mindestens 28",
+      "hard": true
+    },
+    {
+      "q": "Welches Tier ist Nemo im Film?",
+      "a": "Ein Clownfisch"
+    },
+    {
+      "q": "Aus welchem Land kommt der Gouda?",
+      "a": "Aus den Niederlanden"
+    },
+    {
+      "q": "Wie heißt der größte Ozean?",
+      "a": "Pazifik"
+    },
+    {
+      "q": "Was ist die Mehrzahl von „Kaktus“?",
+      "a": "Kakteen"
+    },
+    {
+      "q": "Wie viele Seiten hat ein Sechseck?",
+      "a": "6"
+    },
+    {
+      "q": "Welcher Wochentag kommt zwei Tage nach Montag?",
+      "a": "Mittwoch"
+    },
+    {
+      "q": "Was frisst ein Koala?",
+      "a": "Eukalyptus"
+    },
+    {
+      "q": "In welchem Land steht die Freiheitsstatue?",
+      "a": "In den USA"
+    },
+    {
+      "q": "Wie viele Stunden hat eine Woche?",
+      "a": "168",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt der Fluss, der durch London fließt?",
+      "a": "Themse"
+    },
+    {
+      "q": "Welches Organ pumpt Blut durch den Körper?",
+      "a": "Das Herz"
+    },
+    {
+      "q": "Wie viele Streifen hat die deutsche Flagge?",
+      "a": "3"
+    },
+    {
+      "q": "Wie heißt der Zauberschüler mit der Blitznarbe?",
+      "a": "Harry Potter"
+    },
+    {
+      "q": "Was ist die Wurzel aus 81?",
+      "a": "9"
+    },
+    {
+      "q": "In welchem Land wurde Ludwig van Beethoven geboren?",
+      "a": "In Deutschland (in Bonn)"
+    },
+    {
+      "q": "Welche Jahreszeit beginnt im September?",
+      "a": "Der Herbst"
+    },
+    {
+      "q": "Wie viele Beine hat ein Insekt?",
+      "a": "6"
+    },
+    {
+      "q": "Wie viele Beine haben drei Katzen und ein Huhn zusammen?",
+      "a": "14",
+      "hard": true
+    },
+    {
+      "q": "Was bedeutet die Abkürzung „z. B.“?",
+      "a": "Zum Beispiel"
+    },
+    {
+      "q": "Was bedeutet „EU“?",
+      "a": "Europäische Union"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Polen?",
+      "a": "Warschau"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Griechenland?",
+      "a": "Athen"
+    },
+    {
+      "q": "Welcher Vogel kann rückwärts fliegen?",
+      "a": "Der Kolibri",
+      "hard": true
+    },
+    {
+      "q": "Aus welcher Frucht wird Wein gemacht?",
+      "a": "Aus Trauben"
+    },
+    {
+      "q": "Wie viele Dezimeter hat ein Meter?",
+      "a": "10"
+    },
+    {
+      "q": "In welcher Stadt steht das Brandenburger Tor?",
+      "a": "In Berlin"
+    },
+    {
+      "q": "Was ist die Hälfte von einem Dutzend?",
+      "a": "6"
+    },
+    {
+      "q": "Welche zwei Farben hat ein Schachbrett meistens?",
+      "a": "Schwarz und Weiß"
+    },
+    {
+      "q": "Wie heißt der beste Freund von SpongeBob?",
+      "a": "Patrick"
+    },
+    {
+      "q": "Was ist das Gegenteil von „Ebbe“?",
+      "a": "Flut"
+    },
+    {
+      "q": "Welches Gemüse bringt Vampire zum Fliehen?",
+      "a": "Knoblauch"
+    },
+    {
+      "q": "Wie viele Herzen hat ein Mensch?",
+      "a": "Eins"
+    },
+    {
+      "q": "Wie viele Farben hat eine normale Ampel?",
+      "a": "3"
+    },
+    {
+      "q": "Welches Tier schläft im Winter und liebt Honig?",
+      "a": "Der Bär"
+    },
+    {
+      "q": "Welcher Buchstabe kommt nach dem Q?",
+      "a": "R"
+    },
+    {
+      "q": "Welcher Buchstabe kommt vor dem K?",
+      "a": "J"
+    },
+    {
+      "q": "Was ist 15 mal 4?",
+      "a": "60"
+    },
+    {
+      "q": "Was ist 100 minus 37?",
+      "a": "63"
+    },
+    {
+      "q": "Wie viele Grad hat ein rechter Winkel?",
+      "a": "90"
+    },
+    {
+      "q": "Wie viele Grad hat ein Kreis?",
+      "a": "360"
+    },
+    {
+      "q": "Welches Gas brauchen wir zum Atmen?",
+      "a": "Sauerstoff"
+    },
+    {
+      "q": "Auf welchem Kontinent liegt Brasilien?",
+      "a": "In Südamerika"
+    },
+    {
+      "q": "Welche Sprache spricht man in Brasilien?",
+      "a": "Portugiesisch"
+    },
+    {
+      "q": "Welche Sprache spricht man in Österreich?",
+      "a": "Deutsch"
+    },
+    {
+      "q": "Was ist die Hauptstadt von Portugal?",
+      "a": "Lissabon"
+    },
+    {
+      "q": "Wie viele Karten hat ein Skatblatt?",
+      "a": "32"
+    },
+    {
+      "q": "Wie heißt ein männliches Schwein?",
+      "a": "Eber"
+    },
+    {
+      "q": "Wie heißt ein männliches Huhn?",
+      "a": "Hahn"
+    },
+    {
+      "q": "In welcher Stadt spielt der FC Bayern?",
+      "a": "In München"
+    },
+    {
+      "q": "Welches Instrument hat schwarze und weiße Tasten?",
+      "a": "Das Klavier"
+    },
+    {
+      "q": "Wie nennt man jemanden, der kein Fleisch isst?",
+      "a": "Vegetarier"
+    },
+    {
+      "q": "Was ist die chemische Formel für Wasser?",
+      "a": "H2O"
+    },
+    {
+      "q": "Wie viele Jahre hat ein Jahrzehnt?",
+      "a": "10"
+    },
+    {
+      "q": "Was ist größer: 3/5 oder 5/7?",
+      "a": "5/7",
+      "hard": true
+    },
+    {
+      "q": "Was ist größer: 4/9 oder 3/7?",
+      "a": "4/9",
+      "hard": true
+    },
+    {
+      "q": "Was ist größer: 2 hoch 5 oder 5 hoch 2?",
+      "a": "2 hoch 5 (32 gegen 25)",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Ecken hat ein Oktaeder?",
+      "a": "6",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Kanten hat ein Würfel?",
+      "a": "12",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Ecken hat eine Pyramide mit quadratischer Grundfläche?",
+      "a": "5",
+      "hard": true
+    },
+    {
+      "q": "Was ist 15 Prozent von 60?",
+      "a": "9",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die nächste Primzahl nach 31?",
+      "a": "37",
+      "hard": true
+    },
+    {
+      "q": "Was ist drei Viertel geteilt durch ein Halb?",
+      "a": "1,5",
+      "hard": true
+    },
+    {
+      "q": "Welche Zahl ist die römische XC?",
+      "a": "90",
+      "hard": true
+    },
+    {
+      "q": "Welche Zahl ist 1010 im Binärsystem?",
+      "a": "10",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Sekunden hat eine Stunde?",
+      "a": "3600"
+    },
+    {
+      "q": "Welchen Winkel bilden die Uhrzeiger um 4 Uhr?",
+      "a": "120 Grad",
+      "hard": true
+    },
+    {
+      "q": "Schläger und Ball kosten zusammen 1,10 Euro. Der Schläger kostet 1 Euro mehr als der Ball. Was kostet der Ball?",
+      "a": "5 Cent",
+      "hard": true
+    },
+    {
+      "q": "5 Maschinen bauen in 5 Minuten 5 Teile. Wie lange brauchen 100 Maschinen für 100 Teile?",
+      "a": "5 Minuten",
+      "hard": true
+    },
+    {
+      "q": "Seerosen verdoppeln sich jeden Tag. Nach 30 Tagen ist der See voll. Wann war er halb voll?",
+      "a": "Nach 29 Tagen",
+      "hard": true
+    },
+    {
+      "q": "Wie oft kommt die Ziffer 9 in den Zahlen von 1 bis 100 vor?",
+      "a": "20-mal",
+      "hard": true
+    },
+    {
+      "q": "Du überholst beim Rennen den Zweiten. Auf welchem Platz bist du?",
+      "a": "Auf dem zweiten",
+      "hard": true
+    },
+    {
+      "q": "Was wird nasser, je mehr es trocknet?",
+      "a": "Ein Handtuch"
+    },
+    {
+      "q": "Monikas Vater hat fünf Töchter: Lala, Lele, Lili, Lolo und …?",
+      "a": "Monika",
+      "hard": true
+    },
+    {
+      "q": "Warum fressen Eisbären keine Pinguine?",
+      "a": "Sie leben an entgegengesetzten Enden der Erde",
+      "hard": true
+    },
+    {
+      "q": "Welches Sprichwort ist gemeint: „Zu viele Küchenchefs ruinieren die Breispeise“?",
+      "a": "Viele Köche verderben den Brei"
+    },
+    {
+      "q": "Welches Sprichwort ist gemeint: „Bei Dunkelheit sind sämtliche Miezen farblos“?",
+      "a": "Nachts sind alle Katzen grau",
+      "hard": true
+    },
+    {
+      "q": "Welches Sprichwort ist gemeint: „Das Obst landet unweit seiner Pflanze“?",
+      "a": "Der Apfel fällt nicht weit vom Stamm",
+      "hard": true
+    },
+    {
+      "q": "Aus welcher Hülsenfrucht wird Hummus gemacht?",
+      "a": "Aus Kichererbsen",
+      "hard": true
+    },
+    {
+      "q": "Woraus wird Tofu gemacht?",
+      "a": "Aus Sojabohnen",
+      "hard": true
+    },
+    {
+      "q": "Welche Kerne gehören in ein klassisches grünes Pesto?",
+      "a": "Pinienkerne",
+      "hard": true
+    },
+    {
+      "q": "Aus welcher Pflanze wird Rum gemacht?",
+      "a": "Aus Zuckerrohr",
+      "hard": true
+    },
+    {
+      "q": "Welches Kraut gehört in einen Mojito?",
+      "a": "Minze"
+    },
+    {
+      "q": "Was ist in Aperol Spritz außer Aperol, Eis und Soda?",
+      "a": "Prosecco",
+      "hard": true
+    },
+    {
+      "q": "Aus welchem Teil des Baums wird Zimt gemacht?",
+      "a": "Aus der Rinde",
+      "hard": true
+    },
+    {
+      "q": "Woraus besteht die grüne Paste, die im Supermarkt als Wasabi verkauft wird, meistens?",
+      "a": "Aus Meerrettich mit grüner Farbe",
+      "hard": true
+    },
+    {
+      "q": "Was heißt Tiramisu wörtlich?",
+      "a": "Zieh mich hoch",
+      "hard": true
+    },
+    {
+      "q": "Nach wem ist der Caesar Salad benannt: nach einem Kaiser oder nach einem Koch?",
+      "a": "Nach einem Koch (Caesar Cardini)",
+      "hard": true
+    },
+    {
+      "q": "Welche Beeren geben dem Gin seinen Geschmack?",
+      "a": "Wacholderbeeren",
+      "hard": true
+    },
+    {
+      "q": "Welche Frucht gibt dem Earl Grey seinen Geschmack?",
+      "a": "Bergamotte",
+      "hard": true
+    },
+    {
+      "q": "Aus welchem Getreide wird Couscous meistens gemacht?",
+      "a": "Aus Weizen",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt ein weibliches Wildschwein?",
+      "a": "Bache",
+      "hard": true
+    },
+    {
+      "q": "Welches Tier ist im Sturzflug das schnellste der Welt?",
+      "a": "Der Wanderfalke",
+      "hard": true
+    },
+    {
+      "q": "Welche ist die größte Raubkatze der Welt?",
+      "a": "Der Tiger"
+    },
+    {
+      "q": "Wie viele Beine hat ein Hummer, wenn die Scheren mitzählen?",
+      "a": "10",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Höcker hat ein Dromedar?",
+      "a": "Einen"
+    },
+    {
+      "q": "Bei welchem Meerestier bekommt das Männchen den Nachwuchs?",
+      "a": "Beim Seepferdchen"
+    },
+    {
+      "q": "Welche Farbe hat die Haut eines Eisbären unter dem Fell?",
+      "a": "Schwarz",
+      "hard": true
+    },
+    {
+      "q": "Welches Tier ist das Kind von Eselhengst und Pferdestute?",
+      "a": "Das Maultier",
+      "hard": true
+    },
+    {
+      "q": "Wodurch werden Flamingos rosa?",
+      "a": "Durch ihr Futter",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt eine männliche Ente?",
+      "a": "Erpel"
+    },
+    {
+      "q": "Wie nennt man das Nest eines Adlers?",
+      "a": "Horst",
+      "hard": true
+    },
+    {
+      "q": "Welche drei Farben hat die Flagge von Irland?",
+      "a": "Grün, Weiß und Orange",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Streifen hat die Flagge der USA?",
+      "a": "13",
+      "hard": true
+    },
+    {
+      "q": "Welches große Land in Asien hat fast die gleiche Flagge wie Monaco?",
+      "a": "Indonesien",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Hessen?",
+      "a": "Wiesbaden",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Brandenburg?",
+      "a": "Potsdam",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Schleswig-Holstein?",
+      "a": "Kiel",
+      "hard": true
+    },
+    {
+      "q": "Welches Bundesland hat die kleinste Fläche?",
+      "a": "Bremen",
+      "hard": true
+    },
+    {
+      "q": "Welches ist nach Fläche das zweitgrößte Land der Welt?",
+      "a": "Kanada",
+      "hard": true
+    },
+    {
+      "q": "An wie viele Länder grenzt Portugal?",
+      "a": "An eins (Spanien)"
+    },
+    {
+      "q": "An wie viele Länder grenzt Österreich?",
+      "a": "8",
+      "hard": true
+    },
+    {
+      "q": "Auf welchen zwei Kontinenten liegt Istanbul?",
+      "a": "Europa und Asien"
+    },
+    {
+      "q": "Welcher See liegt zwischen Deutschland, Österreich und der Schweiz?",
+      "a": "Der Bodensee",
+      "hard": true
+    },
+    {
+      "q": "Welche Stadt hat das Kennzeichen A?",
+      "a": "Augsburg",
+      "hard": true
+    },
+    {
+      "q": "Welche Stadt hat das Kennzeichen L?",
+      "a": "Leipzig",
+      "hard": true
+    },
+    {
+      "q": "Welche Stadt hat das Kennzeichen HRO?",
+      "a": "Rostock (Hansestadt Rostock)",
+      "hard": true
+    },
+    {
+      "q": "An welchem Datum ist der Tag der Deutschen Einheit?",
+      "a": "3. Oktober"
+    },
+    {
+      "q": "An welchem Wochentag ist Thanksgiving in den USA?",
+      "a": "Donnerstag",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Wochen nach Ostern ist Pfingsten?",
+      "a": "7",
+      "hard": true
+    },
+    {
+      "q": "An welchem Tag im Januar gibt es in Spanien traditionell die Geschenke?",
+      "a": "Am 6. Januar",
+      "hard": true
+    },
+    {
+      "q": "Was feiern Christen an Ostern?",
+      "a": "Die Auferstehung von Jesus"
+    },
+    {
+      "q": "In welchem Jahr war die deutsche Wiedervereinigung?",
+      "a": "1990",
+      "hard": true
+    },
+    {
+      "q": "In welchem Jahr begann der Erste Weltkrieg?",
+      "a": "1914",
+      "hard": true
+    },
+    {
+      "q": "Welcher Vulkan hat Pompeji zerstört?",
+      "a": "Der Vesuv",
+      "hard": true
+    },
+    {
+      "q": "Wer war der erste Mensch im Weltall?",
+      "a": "Juri Gagarin",
+      "hard": true
+    },
+    {
+      "q": "Womit hat man in Italien vor dem Euro bezahlt?",
+      "a": "Mit Lira",
+      "hard": true
+    },
+    {
+      "q": "Wie ist das Wetter im Auge eines Hurrikans?",
+      "a": "Fast windstill",
+      "hard": true
+    },
+    {
+      "q": "Bei wie viel Grad Fahrenheit gefriert Wasser?",
+      "a": "32",
+      "hard": true
+    },
+    {
+      "q": "Aus welchem Gas besteht die Luft zum größten Teil?",
+      "a": "Stickstoff",
+      "hard": true
+    },
+    {
+      "q": "Hängen Stalaktiten von der Decke oder wachsen sie vom Boden?",
+      "a": "Sie hängen von der Decke",
+      "hard": true
+    },
+    {
+      "q": "Welches Vitamin bildet der Körper durch Sonnenlicht?",
+      "a": "Vitamin D",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Rippen hat ein Mensch normalerweise?",
+      "a": "24 (12 Paare)",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Monde hat der Mars?",
+      "a": "2",
+      "hard": true
+    },
+    {
+      "q": "Für welches Element steht das Zeichen Ag?",
+      "a": "Silber",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt Kochsalz in der Chemie?",
+      "a": "Natriumchlorid (NaCl)",
+      "hard": true
+    },
+    {
+      "q": "Buchstabiere „Rhythmus“.",
+      "a": "R-H-Y-T-H-M-U-S",
+      "hard": true
+    },
+    {
+      "q": "Buchstabiere „Portemonnaie“.",
+      "a": "P-O-R-T-E-M-O-N-N-A-I-E",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die Mehrzahl von „Lexikon“?",
+      "a": "Lexika (Lexiken zählt auch)",
+      "hard": true
+    },
+    {
+      "q": "Wie nennt man ein Wort, das rückwärts gelesen gleich ist?",
+      "a": "Palindrom",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die Angst vor Spinnen?",
+      "a": "Arachnophobie"
+    },
+    {
+      "q": "Was heißt „Carpe diem“?",
+      "a": "Nutze den Tag",
+      "hard": true
+    },
+    {
+      "q": "Wofür steht „PS“ am Ende eines Briefs?",
+      "a": "Postskriptum",
+      "hard": true
+    },
+    {
+      "q": "Welche Band sang „Bohemian Rhapsody“?",
+      "a": "Queen"
+    },
+    {
+      "q": "Wer sang „Rolling in the Deep“?",
+      "a": "Adele",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Linien hat ein Notensystem?",
+      "a": "5",
+      "hard": true
+    },
+    {
+      "q": "Wer komponierte „Die vier Jahreszeiten“?",
+      "a": "Vivaldi",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die Eule von Harry Potter?",
+      "a": "Hedwig"
+    },
+    {
+      "q": "Wie heißt der Vater von Simba?",
+      "a": "Mufasa"
+    },
+    {
+      "q": "Welche Farbe hat die Pille, die Neo in „Matrix“ nimmt?",
+      "a": "Rot",
+      "hard": true
+    },
+    {
+      "q": "Von welchem Planeten kommt Superman?",
+      "a": "Krypton",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Infinity-Steine gibt es bei Marvel?",
+      "a": "6",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt der Drache von Hicks in „Drachenzähmen leicht gemacht“?",
+      "a": "Ohnezahn",
+      "hard": true
+    },
+    {
+      "q": "Wer führte Regie bei „Titanic“ und „Avatar“?",
+      "a": "James Cameron",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Felder hat ein Schachbrett?",
+      "a": "64"
+    },
+    {
+      "q": "Welche Schachfigur darf nicht rückwärts ziehen?",
+      "a": "Der Bauer",
+      "hard": true
+    },
+    {
+      "q": "Was ergeben die gegenüberliegenden Seiten eines Würfels zusammen?",
+      "a": "7",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Augen sind auf allen Seiten eines Würfels zusammen?",
+      "a": "21",
+      "hard": true
+    },
+    {
+      "q": "Wie lang ist ein Marathon in Kilometern?",
+      "a": "42,195 km (42 zählt)",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Spieler hat ein Volleyballteam in der Halle auf dem Feld?",
+      "a": "6",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Punkte schafft man beim Dart höchstens mit drei Pfeilen?",
+      "a": "180",
+      "hard": true
+    },
+    {
+      "q": "Wie viele Löcher hat ein großer Golfplatz normalerweise?",
+      "a": "18",
+      "hard": true
+    },
+    {
+      "q": "Wie heißt die teuerste Straße beim deutschen Monopoly?",
+      "a": "Schlossallee"
+    },
+    {
+      "q": "Wie heißt das beste Blatt beim Poker?",
+      "a": "Royal Flush",
+      "hard": true
+    }
+  ],
+  "final": [
+    {
+      "q": "Wie heißt die Hauptstadt von Kanada?",
+      "a": "Ottawa"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt der Türkei?",
+      "a": "Ankara"
+    },
+    {
+      "q": "In welchem Jahr fiel die Berliner Mauer?",
+      "a": "1989"
+    },
+    {
+      "q": "In welchem Jahr landete der erste Mensch auf dem Mond?",
+      "a": "1969"
+    },
+    {
+      "q": "Wie heißt der längste Knochen im Körper?",
+      "a": "Oberschenkelknochen"
+    },
+    {
+      "q": "Welches chemische Element hat das Zeichen Fe?",
+      "a": "Eisen"
+    },
+    {
+      "q": "Wer schrieb „Faust“?",
+      "a": "Goethe"
+    },
+    {
+      "q": "Wer schrieb „Romeo und Julia“?",
+      "a": "Shakespeare"
+    },
+    {
+      "q": "Welches Land hat die meisten Einwohner der EU?",
+      "a": "Deutschland"
+    },
+    {
+      "q": "Wie heißt das kleinste Land der Welt?",
+      "a": "Vatikanstadt"
+    },
+    {
+      "q": "Wie viele Planeten hat unser Sonnensystem?",
+      "a": "8"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Norwegen?",
+      "a": "Oslo"
+    },
+    {
+      "q": "Wer war der erste Bundeskanzler der Bundesrepublik?",
+      "a": "Konrad Adenauer"
+    },
+    {
+      "q": "Was ist 13 mal 13?",
+      "a": "169"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt der Schweiz?",
+      "a": "Bern"
+    },
+    {
+      "q": "Welches Element hat das Zeichen Au?",
+      "a": "Gold"
+    },
+    {
+      "q": "Wie heißt die Angst vor engen Räumen?",
+      "a": "Klaustrophobie"
+    },
+    {
+      "q": "An welchem Fluss liegt Dresden?",
+      "a": "An der Elbe"
+    },
+    {
+      "q": "Welcher Planet hat die auffälligsten Ringe?",
+      "a": "Saturn"
+    },
+    {
+      "q": "Wie viele Zeitzonen gibt es auf dem Festland von China?",
+      "a": "Eine"
+    },
+    {
+      "q": "Wer komponierte „Die Zauberflöte“?",
+      "a": "Mozart"
+    },
+    {
+      "q": "In welchem Land liegt der Kilimandscharo?",
+      "a": "In Tansania"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Australien?",
+      "a": "Canberra"
+    },
+    {
+      "q": "Wie heißt der Vorgang, bei dem Pflanzen aus Licht Energie gewinnen?",
+      "a": "Photosynthese"
+    },
+    {
+      "q": "Wie viele Nachbarländer hat Deutschland?",
+      "a": "9"
+    },
+    {
+      "q": "Welches Organ stellt Insulin her?",
+      "a": "Die Bauchspeicheldrüse"
+    },
+    {
+      "q": "Wie heißt das tiefste Meeresgebiet der Erde?",
+      "a": "Marianengraben"
+    },
+    {
+      "q": "Aus wie vielen Sternen besteht der Kreis auf der EU-Flagge?",
+      "a": "12"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Ungarn?",
+      "a": "Budapest"
+    },
+    {
+      "q": "Welches Land schenkte den USA die Freiheitsstatue?",
+      "a": "Frankreich"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Neuseeland?",
+      "a": "Wellington"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Brasilien?",
+      "a": "Brasília"
+    },
+    {
+      "q": "Wie heißt die Hauptstadt von Marokko?",
+      "a": "Rabat"
+    },
+    {
+      "q": "Welches Land hat drei Hauptstädte?",
+      "a": "Südafrika"
+    },
+    {
+      "q": "Welches Land hat einen Zedernbaum auf der Flagge?",
+      "a": "Libanon"
+    },
+    {
+      "q": "Welches Land hat die meisten Zeitzonen, wenn man die Überseegebiete mitzählt?",
+      "a": "Frankreich (12)"
+    },
+    {
+      "q": "In welchem Land liegt Timbuktu?",
+      "a": "In Mali"
+    },
+    {
+      "q": "Welche ist die größte Insel der Welt?",
+      "a": "Grönland"
+    },
+    {
+      "q": "Wie hieß Istanbul bis ins 20. Jahrhundert?",
+      "a": "Konstantinopel"
+    },
+    {
+      "q": "Auf welcher Insel wurde Napoleon geboren?",
+      "a": "Auf Korsika"
+    },
+    {
+      "q": "Wie viele Ehefrauen hatte Heinrich VIII.?",
+      "a": "6"
+    },
+    {
+      "q": "In welchem Jahr sank die Titanic?",
+      "a": "1912"
+    },
+    {
+      "q": "In welchem Jahr kam der Euro als Bargeld?",
+      "a": "2002"
+    },
+    {
+      "q": "Wer entdeckte das Penicillin?",
+      "a": "Alexander Fleming"
+    },
+    {
+      "q": "Wer schrieb „Die Verwandlung“?",
+      "a": "Franz Kafka"
+    },
+    {
+      "q": "Wer schrieb „1984“?",
+      "a": "George Orwell"
+    },
+    {
+      "q": "Wer malte „Der Schrei“?",
+      "a": "Edvard Munch"
+    },
+    {
+      "q": "Wie viele Flächen hat ein Dodekaeder?",
+      "a": "12"
+    },
+    {
+      "q": "Wie viele Diagonalen hat ein Sechseck?",
+      "a": "9"
+    },
+    {
+      "q": "Was ist die Winkelsumme in einem Fünfeck?",
+      "a": "540 Grad"
+    },
+    {
+      "q": "Was ist 17 mal 13?",
+      "a": "221"
+    },
+    {
+      "q": "Bei welcher Temperatur zeigen Celsius und Fahrenheit die gleiche Zahl?",
+      "a": "Bei minus 40 Grad"
+    },
+    {
+      "q": "Wie viel Grad Celsius hat der absolute Nullpunkt ungefähr?",
+      "a": "Minus 273 Grad"
+    },
+    {
+      "q": "Welcher Planet hat den kürzesten Tag?",
+      "a": "Jupiter (knapp 10 Stunden)"
+    },
+    {
+      "q": "Welches ist das häufigste Element im Universum?",
+      "a": "Wasserstoff"
+    },
+    {
+      "q": "Für welches Element steht das Zeichen W?",
+      "a": "Wolfram"
+    },
+    {
+      "q": "Wie viele Chromosomen hat ein Mensch normalerweise pro Zelle?",
+      "a": "46"
+    },
+    {
+      "q": "Wie heißt die typische Gewitterwolke mit Fachnamen?",
+      "a": "Cumulonimbus"
+    },
+    {
+      "q": "Nach welcher Skala misst man Tornados?",
+      "a": "Nach der Fujita-Skala"
+    },
+    {
+      "q": "Welche Sprache hat die meisten Muttersprachler?",
+      "a": "Mandarin (Chinesisch)"
+    }
+  ]
+}

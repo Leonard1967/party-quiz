@@ -1,15 +1,14 @@
 // Mode "turnboard": turn-based board with team setup, rules, question timer and phone steals.
 // Look and game logic ported from quizzes/private/zwei-boards-build/template.html.
 import { COLORS, runSetup, showRules } from './turnboard-setup.js';
+import { fitCats } from './turnboard-fit.js';
+import { addWish } from '../js/live-board.js';
 
 const SKELETON = `
 <div class="tb-game">
   <header class="tb-head">
     <div class="tb-tools"><button class="tb-tool" data-r="reset">Neues Spiel</button><button class="tb-tool" data-r="rules">Regeln</button></div>
-    <svg viewBox="0 0 430 160" aria-hidden="true">
-      <polygon points="250,4 330,4 292,70 345,70 215,158 258,88 205,88" fill="#ffcd28"/>
-      <text x="205" y="118" text-anchor="middle" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" font-weight="900" font-style="italic" font-size="118" fill="#fff" stroke="#0a1438" stroke-width="12" stroke-linejoin="round" paint-order="stroke">QUIZ</text>
-    </svg>
+    <div class="tb-logo">Party<b>Quiz</b></div>
     <div class="tb-tools right"><span class="tb-turnlbl" data-r="turnlbl"></span><button class="tb-tool tb-mute" data-r="mute" title="Ton an/aus"></button></div>
   </header>
   <nav class="tb-tabs" data-r="tabs"></nav>
@@ -58,7 +57,7 @@ export function mount(root, quiz, ctx) {
 
   let cur = null; // open question or final (not persisted)
 
-  const save = () => ctx.save(state);
+  const save = () => { ctx.save(state); pushLive(); };
   const round = n => Math.round(n * 100) / 100;
   const color = t => COLORS.find(c => c.key === t.color) || COLORS[0];
   const paint = (e, i) => { const c = color(state.teams[i]); e.style.setProperty('--tc', c.hex); e.style.setProperty('--fg', c.fg || '#fff'); return e; };
@@ -66,11 +65,76 @@ export function mount(root, quiz, ctx) {
   const curQ = () => boards[cur.b].categories[cur.ci].questions[cur.r];
   const syncTeams = () => ctx.setTeams(state.teams.map(t => t.name), state.teams.map(t => color(t).hex));
 
+  // ---- live board for the players (the answer only while it is shown, never the song title) ----
+  const wishes = new Map(); // player id -> field id "b-c-r"
+  let img = null; // {path, id, data} picture of the open card, ready to send
+  let imgWant = null;
+  let pushing = false;
+  function pushLive() {
+    if (pushing) return;
+    pushing = true;
+    setTimeout(() => { pushing = false; if (wrap.isConnected) ctx.live.set(liveView(), img); }, 0);
+  }
+  function liveView() {
+    const board = boards[state.board];
+    if (!state.teams.length || !board || wrap.classList.contains('tb-setup')) return null;
+    const cats = board.categories || [], fans = {};
+    wishes.forEach((id, player) => (fans[id] ||= []).push(player));
+    return {
+      board: state.board, boardName: board.name || 'Board ' + (state.board + 1),
+      cats: cats.map(c => c.name),
+      rows: Array.from({ length: Math.max(0, ...cats.map(c => (c.questions || []).length)) }, (_, r) => cats.map((c, ci) => {
+        const q = (c.questions || [])[r], id = `${state.board}-${ci}-${r}`;
+        return q ? { value: q.value, used: id in state.used, owner: state.used[id] ?? null } : null;
+      })),
+      teams: state.teams.map((t, i) => ({ name: t.name, color: color(t).hex, score: state.scores[i] })),
+      turn: state.turn, wishes: fans, card: cur && liveCard(),
+    };
+  }
+  function liveCard() {
+    const q = cur.final ? boards[cur.b].final : curQ();
+    const show = k => (cur.shown ? q[k] : null);
+    return {
+      cat: R.pcat.textContent, val: R.pval.textContent, note: R.note.textContent, hint: R.hint.textContent, q: R.qtext.textContent,
+      a: show('a'), range: show('range'), credit: show('credit'), img: img && img.id,
+      timer: R.timer.classList.contains('tb-hide') ? null
+        : { left: tInt ? Math.max(0, (tEnd - performance.now()) / 1000) : tLeft, running: !!tInt, total: timerS },
+      who: R.who.textContent, answerer: cur.final ? null : cur.answerer,
+      final: cur.final ? { phase: cur.phase, set: state.teams.map((t, i) => !!cur.set[i]), wagers: cur.phase ? cur.wagers : null } : null,
+    };
+  }
+  function liveImg(path, src) {
+    imgWant = src ? path : null;
+    if (img && img.path === imgWant) return;
+    img = null;
+    if (src) ctx.live.image(src).then(r => { if (cur && imgWant === path) { img = { path, ...r }; pushLive(); } }, e => console.warn('Live-Bild:', e));
+  }
+  const wishable = id => {
+    const [b, ci, r] = String(id).split('-').map(Number);
+    return id === `${b}-${ci}-${r}` && b === state.board && !(id in state.used) && !!boards[b].categories[ci]?.questions?.[r];
+  };
+  ctx.live.onPlayer(m => {
+    const i = state.teams.findIndex(t => norm(t.name) === norm(m.name));
+    if (i < 0) return;
+    if (m.type === 'wish') {
+      if (cur || i !== state.turn || !wishable(m.cell)) return;
+      if (wishes.get(m.id) === m.cell) wishes.delete(m.id); else wishes.set(m.id, m.cell);
+      renderBoard(); pushLive();
+    } else if (m.type === 'wager') {
+      const v = Number(m.value), w = cur && cur.final && cur.phase === 0 && R.award.children[i];
+      if (!w || m.value == null || !Number.isFinite(v)) return;
+      const inp = w.querySelector('input');
+      inp.value = Math.min(Number(inp.max), Math.max(0, Math.floor(v)));
+      inp.classList.add('secret');
+      cur.set[i] = true; pushLive();
+    }
+  });
+
   // ---- DOM skeleton ----
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = new URL('./turnboard.css', import.meta.url).href;
-  css.addEventListener('load', () => fitCats());
+  css.addEventListener('load', () => fitCats(wrap));
   document.head.appendChild(css);
   root.innerHTML = '';
   const wrap = el('div', 'tb');
@@ -107,10 +171,10 @@ export function mount(root, quiz, ctx) {
   wrap.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
 
   // ---- question timer (silent, not persisted) ----
-  let tEnd = 0, tInt = null;
+  let tEnd = 0, tInt = null, tLeft = 0; // tLeft = seconds left when stopped
   function timerTick() {
     if (!wrap.isConnected) { clearInterval(tInt); tInt = null; return; }
-    const rem = Math.max(0, (tEnd - performance.now()) / 1000);
+    const rem = tLeft = Math.max(0, (tEnd - performance.now()) / 1000);
     R.timer.textContent = Math.ceil(rem) + ' s';
     R.tbar.style.width = (rem / timerS * 100) + '%';
     const out = rem <= 0;
@@ -120,15 +184,17 @@ export function mount(root, quiz, ctx) {
   function startTimer() {
     clearInterval(tInt); tEnd = performance.now() + timerS * 1000;
     R.timer.classList.remove('tb-hide'); R.tbar.classList.remove('tb-hide');
-    timerTick(); tInt = setInterval(timerTick, 100);
+    tInt = setInterval(timerTick, 100); timerTick(); pushLive();
   }
-  function stopTimer() { if (tInt) { timerTick(); clearInterval(tInt); tInt = null; } }
+  function stopTimer() { if (tInt) { timerTick(); clearInterval(tInt); tInt = null; pushLive(); } }
   function clearTimer() { clearInterval(tInt); tInt = null; R.timer.classList.add('tb-hide'); R.tbar.classList.add('tb-hide'); }
   R.timer.onclick = startTimer;
 
   // ---- setup and rules (screens from turnboard-setup.js, shown in the layer) ----
   async function setupFlow(prevTeams) {
     wrap.classList.add('tb-setup');
+    wishes.clear(); pushLive();
+    ctx.setTeams([]); // players wait until the teams are set up
     const teams = await runSetup(R.layer, { defaults: quiz.teams || [], saved: prevTeams });
     if (!wrap.isConnected) return;
     const mute = state.mute;
@@ -140,14 +206,14 @@ export function mount(root, quiz, ctx) {
     syncTeams();
     await showRules(R.layer, { rules: quiz.rules, timer: timerS });
     wrap.classList.remove('tb-setup');
-    renderAll();
+    renderAll(); pushLive();
   }
 
   // ---- board ----
   function renderTabs() {
     R.tabs.innerHTML = '';
     boards.forEach((bd, b) => {
-      const t = btn(bd.name || 'Board ' + (b + 1), 'tb-tab' + (b === state.board ? ' active' : ''), () => { state.board = b; save(); renderTabs(); renderBoard(); });
+      const t = btn(bd.name || 'Board ' + (b + 1), 'tb-tab' + (b === state.board ? ' active' : ''), () => { state.board = b; wishes.clear(); save(); renderTabs(); renderBoard(); });
       R.tabs.append(t);
     });
     if (boards[state.board] && boards[state.board].final) {
@@ -155,18 +221,6 @@ export function mount(root, quiz, ctx) {
       f.disabled = !!state.finals[state.board];
       R.tabs.append(f);
     }
-  }
-
-  function fitCats() {
-    wrap.querySelectorAll('.tb-cat span').forEach(sp => {
-      const box = sp.parentElement, H = box.clientHeight * 0.88;
-      if (!H) return;
-      let fs = Math.min(H * 0.62, box.clientWidth * 0.22);
-      const set = () => { sp.style.fontSize = fs + 'px'; };
-      set();
-      while (fs > 8 && (sp.scrollWidth > sp.clientWidth + 1 || sp.offsetHeight > H || sp.offsetHeight > fs * 1.08 * 2.1)) { fs -= 1; set(); }
-      fs *= 0.9; set();
-    });
   }
 
   function renderBoard() {
@@ -187,9 +241,11 @@ export function mount(root, quiz, ctx) {
       cell.disabled = used;
       const owner = state.used[id];
       if (used && owner != null && state.teams[owner]) { cell.classList.add('won'); cell.style.borderColor = color(state.teams[owner]).hex; }
+      const fans = [...wishes.values()].filter(w => w === id).length;
+      if (fans) addWish(cell, fans, color(state.teams[state.turn]).hex);
       R.board.append(cell);
     });
-    fitCats();
+    fitCats(wrap);
   }
 
   function renderTurn() {
@@ -202,7 +258,7 @@ export function mount(root, quiz, ctx) {
     R.teams.innerHTML = '';
     state.teams.forEach((team, i) => {
       const d = paint(el('div', 'tb-team' + (i === state.turn ? ' active' : '')), i);
-      const z = btn('am Zug', 'tb-turn', () => { state.turn = i; save(); renderTeams(); });
+      const z = btn('am Zug', 'tb-turn', () => { state.turn = i; wishes.clear(); save(); renderTeams(); renderBoard(); });
       z.title = 'Dieses Team ist am Zug';
       const n = el('input', 'tb-name');
       n.value = team.name;
@@ -227,10 +283,11 @@ export function mount(root, quiz, ctx) {
     const src = path ? ctx.asset(path) : null;
     R.qimg.classList.toggle('tb-hide', !src);
     if (src) R.qimg.src = src; else R.qimg.removeAttribute('src');
+    liveImg(path, src);
   }
 
   function prepCard(cat, val) {
-    R.pcat.textContent = '⚡ ' + cat; R.pval.textContent = val;
+    R.pcat.textContent = cat; R.pval.textContent = val;
     [R.note, R.hint, R.qtext, R.atext, R.range, R.credit, R.songtext, R.who].forEach(n => setText(n));
     setImg(null);
     R.award.innerHTML = ''; R.show.textContent = 'Antwort zeigen';
@@ -242,6 +299,7 @@ export function mount(root, quiz, ctx) {
   const remaining = () => state.teams.map((t, i) => i).filter(i => !cur.out.includes(i));
 
   function renderAward() {
+    pushLive();
     const v = Number(curQ().value) || 0, pen = round(v * wrongShare);
     R.who.classList.remove('on');
     if (cur.answerer != null) {
@@ -265,6 +323,7 @@ export function mount(root, quiz, ctx) {
     if (id in state.used) return;
     const c = boards[b].categories[ci], q = c.questions[r];
     cur = { b, ci, r, id, out: [], answerer: state.turn, stealing: false, shown: false, revealed: false };
+    wishes.clear();
     prepCard(c.name, q.value);
     setText(R.note, c.note); setText(R.hint, q.hint); setText(R.qtext, q.q); setImg(q.qImg);
     ctx.buzzer.lock();
@@ -297,6 +356,9 @@ export function mount(root, quiz, ctx) {
 
   // First buzz of a steal makes that team the current answerer; unknown or out names are skipped.
   function onBuzz(s) {
+    // Wishes of players who left or changed the team no longer count.
+    const gone = [...wishes.keys()].filter(id => !s.players.some(p => p.id === id && p.connected && norm(p.name) === norm(state.teams[state.turn].name)));
+    if (gone.length) { gone.forEach(id => wishes.delete(id)); renderBoard(); pushLive(); }
     if (!cur || cur.final || !cur.stealing || cur.revealed) return;
     if (!s || s.status !== 'taken' || !s.buzzes || !s.buzzes.length) return;
     const i = state.teams.findIndex(t => norm(t.name) === norm(s.buzzes[0].name));
@@ -310,7 +372,8 @@ export function mount(root, quiz, ctx) {
   function openFinal() {
     const b = state.board, f = boards[b].final;
     if (state.finals[b] || !f) return;
-    cur = { b, final: true, phase: 0, wagers: [], shown: false, revealed: false };
+    cur = { b, final: true, phase: 0, wagers: [], set: [], shown: false, revealed: false };
+    wishes.clear();
     prepCard('Finale', boards[b].name || 'Board ' + (b + 1));
     ctx.buzzer.lock();
     setText(R.note, 'Jedes Team setzt einen Einsatz von 0 bis zum eigenen Punktestand.');
@@ -321,9 +384,11 @@ export function mount(root, quiz, ctx) {
       w.append(el('span', '', team.name));
       const inp = el('input');
       inp.type = 'number'; inp.min = 0; inp.max = Math.max(0, state.scores[i]); inp.value = 0;
+      inp.oninput = () => { inp.classList.remove('secret'); cur.set[i] = true; pushLive(); };
       w.append(inp);
       R.award.append(w);
     });
+    pushLive();
     sfx('open');
   }
 
@@ -334,7 +399,7 @@ export function mount(root, quiz, ctx) {
     [...R.award.children].forEach((w, i) => {
       const inp = w.querySelector('input'), max = Math.max(0, state.scores[i]);
       const v = Math.min(max, Math.max(0, Math.floor(Number(inp.value) || 0)));
-      inp.value = v; inp.disabled = true; cur.wagers[i] = v;
+      inp.value = v; inp.disabled = true; inp.classList.remove('secret'); cur.wagers[i] = v;
     });
     setText(R.note); setText(R.qtext, f.q); setImg(f.qImg);
     R.show.textContent = 'Antwort zeigen';
@@ -366,6 +431,7 @@ export function mount(root, quiz, ctx) {
     setText(R.atext, cur.shown ? q.a : ''); setText(R.range, cur.shown ? q.range : ''); setText(R.credit, cur.shown ? q.credit : '');
     setImg(cur.shown && q.aImg ? q.aImg : q.qImg);
     R.show.textContent = cur.shown ? 'Antwort verstecken' : 'Antwort zeigen';
+    pushLive();
     if (!cur.shown) return;
     if (cur.final && !cur.scored) { cur.scored = true; finalScoring(); sfx('finale'); } else sfx('reveal');
   }
@@ -378,7 +444,7 @@ export function mount(root, quiz, ctx) {
     R.overlay.classList.remove('open');
     ctx.buzzer.lock();
     if (wasField && state.teams.length) { state.turn = (state.turn + 1) % state.teams.length; save(); }
-    renderAll();
+    renderAll(); pushLive();
   }
 
   R.show.onclick = toggleAnswer;
@@ -409,10 +475,10 @@ export function mount(root, quiz, ctx) {
     else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleAnswer(); }
   }
   document.addEventListener('keydown', onKey);
-  new ResizeObserver(() => fitCats()).observe(wrap);
+  new ResizeObserver(() => fitCats(wrap)).observe(wrap);
   ctx.buzzer.onState(onBuzz);
 
-  if (state.teams.length) { syncTeams(); renderAll(); }
+  if (state.teams.length) { syncTeams(); renderAll(); pushLive(); }
   else setupFlow(null);
 }
 

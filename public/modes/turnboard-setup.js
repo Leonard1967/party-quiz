@@ -1,14 +1,14 @@
-// Setup screen (teams, names, colours) and rules screen for mode "turnboard".
+// Setup screen (teams, names, colours) and rules screen for the modes "turnboard" and "knockout".
 // Ported from quizzes/private/zwei-boards-build/template.html.
 
 export const COLORS = [
   { key: 'red', label: 'Rot', hex: '#e5383b', fg: '#fff' },
   { key: 'blue', label: 'Blau', hex: '#2f7de1', fg: '#fff' },
   { key: 'green', label: 'Grün', hex: '#22a45d', fg: '#fff' },
-  { key: 'yellow', label: 'Gelb', hex: '#ffcd28', fg: '#0a1438' },
+  { key: 'yellow', label: 'Gelb', hex: '#ffcd28', fg: '#161618' },
   { key: 'purple', label: 'Lila', hex: '#9b5de5', fg: '#fff' },
-  { key: 'orange', label: 'Orange', hex: '#ff8c1a', fg: '#0a1438' },
-  { key: 'pink', label: 'Rosa', hex: '#ff5fb2', fg: '#0a1438' },
+  { key: 'orange', label: 'Orange', hex: '#ff8c1a', fg: '#161618' },
+  { key: 'pink', label: 'Rosa', hex: '#ff5fb2', fg: '#161618' },
 ];
 
 const DEFAULT_RULES = [
@@ -54,37 +54,48 @@ function panel(cls, title) {
   return { screen, p };
 }
 
-export function runSetup(root, { defaults, saved } = {}) {
+// extras: more number rows below the names, [{label, values, value, set(v)}]
+export function runSetup(root, { defaults, saved, min = 1, max = 6, title = 'Teams einrichten', unit = 'Team', extras = [] } = {}) {
   loadCss();
   const names = Array.isArray(defaults) ? defaults : [];
   const teams = [];
   const src = Array.isArray(saved) && saved.length ? saved : names.map(n => ({ name: n }));
-  src.slice(0, 6).forEach((t, i) => {
-    teams.push({ name: t.name || 'Team ' + (i + 1), color: colorIndex(t.color) >= 0 ? t.color : null });
+  src.slice(0, max).forEach((t, i) => {
+    teams.push({ name: t.name || unit + ' ' + (i + 1), color: colorIndex(t.color) >= 0 ? t.color : null });
   });
   teams.forEach(t => { if (!t.color) t.color = freeColor(teams); });
-  if (!teams.length) setCount(2);
+  if (teams.length < Math.max(min, 1)) setCount(Math.max(min, 2));
 
-  const { screen, p } = panel('tbs-setup', 'Teams einrichten');
+  const { screen, p } = panel('tbs-setup', title);
   const grow = el('div', 'tbs-grow');
   const countRow = el('div', 'tbs-row');
   const count = el('div', 'tbs-row');
-  countRow.append(el('span', 'tbs-lbl', 'Anzahl Teams:'), count);
+  countRow.append(el('span', 'tbs-lbl', 'Anzahl ' + (unit === 'Team' ? 'Teams' : unit) + ':'), count);
   const list = el('div', 'tbs-list');
   grow.append(countRow, list);
+  extras.forEach(x => {
+    const r = el('div', 'tbs-row');
+    const buttons = x.values.map(v => {
+      const b = el('button', 'tbs-count' + (v === x.value ? ' active' : ''), String(v));
+      b.onclick = () => { x.set(v); buttons.forEach(o => o.classList.toggle('active', o === b)); };
+      return b;
+    });
+    r.append(el('span', 'tbs-lbl', x.label), ...buttons);
+    grow.append(r);
+  });
   const foot = el('div', 'tbs-foot');
   const next = el('button', 'tbs-btn', 'Weiter');
   foot.appendChild(next);
   p.append(grow, foot);
 
   function setCount(n) {
-    while (teams.length < n) teams.push({ name: names[teams.length] || 'Team ' + (teams.length + 1), color: freeColor(teams) });
+    while (teams.length < n) teams.push({ name: names[teams.length] || unit + ' ' + (teams.length + 1), color: freeColor(teams) });
     teams.length = n;
   }
 
   function render() {
     count.replaceChildren();
-    for (let n = 1; n <= 6; n++) {
+    for (let n = min; n <= max; n++) {
       const b = el('button', 'tbs-count' + (n === teams.length ? ' active' : ''), String(n));
       b.onclick = () => { setCount(n); render(); };
       count.appendChild(b);
@@ -114,7 +125,7 @@ export function runSetup(root, { defaults, saved } = {}) {
   return new Promise(resolve => {
     next.onclick = () => {
       screen.remove();
-      resolve(teams.map((t, i) => ({ name: t.name.trim() || 'Team ' + (i + 1), color: t.color })));
+      resolve(teams.map((t, i) => ({ name: t.name.trim() || unit + ' ' + (i + 1), color: t.color })));
     };
   });
 }

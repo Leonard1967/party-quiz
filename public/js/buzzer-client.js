@@ -8,9 +8,11 @@ const TIMEOUT_MS = 7000;
 export function createBuzzerClient(code, getHello) {
   const stateCbs = new Set();
   const connCbs = new Set();
+  const viewCbs = new Set();
   let peer = null;
   let conn = null;
-  let status = 'connecting'; // connecting | connected | no-room
+  let status = 'connecting'; // connecting | connected | no-room | kicked
+  let img = null; // picture being received: {id, parts}
   let lastState = null;
   let lastSeen = 0;
   let delay = 1000;
@@ -24,7 +26,7 @@ export function createBuzzerClient(code, getHello) {
 
   // Tear everything down and start over after a delay (simple and robust against every failure mode).
   function retry(s = 'connecting') {
-    if (timer) return;
+    if (timer || status === 'kicked') return;
     const [c, p] = [conn, peer];
     conn = peer = null; // null first: close/destroy may emit events synchronously
     timer = setTimeout(connect, delay);
@@ -56,6 +58,19 @@ export function createBuzzerClient(code, getHello) {
         if (msg && msg.type === 'state') {
           lastState = msg;
           stateCbs.forEach((cb) => cb(msg));
+        } else if (msg && msg.type === 'img') {
+          if (img?.id !== msg.id) img = { id: msg.id, parts: [] };
+          img.parts[msg.i] = msg.d;
+        } else if (msg && msg.type === 'view') {
+          const card = msg.view?.card;
+          if (card?.img != null && img?.id === card.img) {
+            const src = img.parts.join('');
+            if (src.startsWith('data:image/')) card.src = src;
+          }
+          viewCbs.forEach((cb) => cb(msg.view));
+        } else if (msg && msg.type === 'kicked') {
+          setStatus('kicked');
+          p.destroy();
         }
       });
       c.on('close', () => c === conn && retry());
@@ -110,11 +125,14 @@ export function createBuzzerClient(code, getHello) {
       if (lastState) cb(lastState);
       return () => stateCbs.delete(cb);
     },
-    // cb(connected, status) with status connecting | connected | no-room
+    // cb(connected, status) with status connecting | connected | no-room | kicked
     onConnection(cb) {
       connCbs.add(cb);
       cb(status === 'connected', status);
       return () => connCbs.delete(cb);
+    },
+    onView(cb) {
+      viewCbs.add(cb);
     },
     get state() {
       return lastState;
