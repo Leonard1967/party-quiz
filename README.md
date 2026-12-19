@@ -76,7 +76,8 @@ A minimal survey quiz:
 - Plain HTML/CSS/JavaScript (ES modules), no framework and no build step.
 - **WebRTC data channels via [PeerJS](https://peerjs.com/)**: the host browser is the authority for
   game state and the buzzer race; buzz order is decided by arrival time at the host. PeerJS's free
-  public broker is only used to set up the connection.
+  public broker is only used to set up the connection. If no direct connection is possible (VPN,
+  strict router), the data goes through a TURN relay (metered.ca free plan, `public/js/ice.js`).
 - Host keeps the room code across reloads, phones reconnect automatically, game state persists in
   `localStorage`.
 - Sounds are synthesised with the Web Audio API — no audio files.

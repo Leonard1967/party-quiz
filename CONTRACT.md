@@ -3,8 +3,8 @@
 Party-quiz engine: host screen in the PC browser (1920x1080 beamer/TV) + phone buzzers.
 Static site, no own server: `public/` is deployed as-is to GitHub Pages
 (`.github/workflows/pages.yml`, on push to `main` + manual dispatch). Phones talk peer-to-peer
-to the host browser over WebRTC (PeerJS, free public PeerJS cloud broker for signalling, no
-paid TURN). Plain browser JS (ES modules, no build step, no frameworks, no CDN at runtime —
+to the host browser over WebRTC (PeerJS, free public PeerJS cloud broker for signalling;
+TURN relay of metered.ca, free plan, see `public/js/ice.js`). Plain browser JS (ES modules, no build step, no frameworks, no CDN at runtime —
 libraries are vendored in `public/vendor/`). All UI text is German; code, comments and file
 names are English.
 
@@ -21,6 +21,7 @@ public/phone.html          phone buzzer page (?room=CODE)
 public/js/shell.js         host app logic: picker, quiz loading, ctx, top bar, QR overlay, buzzer panel, banner
 public/js/buzzer-host.js   host side: PeerJS room + buzzer state machine
 public/js/buzzer-client.js phone side: PeerJS connection to the host (auto-reconnect)
+public/js/ice.js           STUN/TURN servers for both sides; the relay is used when no direct connection works
 public/js/phone.js         player UI (phone: big buzzer; from 900 px width also the live board)
 public/js/live-board.js    read-only turnboard on the player page, wish badge
 public/js/players.js       player list rendering

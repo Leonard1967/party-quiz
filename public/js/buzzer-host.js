@@ -1,6 +1,8 @@
 // Host side of the buzzer: PeerJS room "partyquiz-<CODE>" + the buzzer state machine (CONTRACT.md).
 // Needs vendor/peerjs.min.js loaded as a classic script (global Peer).
 
+import { PEER_CONFIG } from './ice.js';
+
 const CODE_CHARS = 'ACDEFHJKMNPRTUVWXY'; // no I/O/L/B/S/Z/G look-alikes
 const CODE_LEN = 6;
 const IMG_CHUNK = 12000; // PeerJS rejects JSON messages above ~16 KB
@@ -238,7 +240,7 @@ export function createBuzzerHost() {
       localStorage.setItem(ROOM_KEY, code);
     } catch {}
     setBroker('connecting');
-    const p = (peer = new Peer(`partyquiz-${code}`, { debug: 1 }));
+    const p = (peer = new Peer(`partyquiz-${code}`, { debug: 1, config: PEER_CONFIG }));
     p.on('open', () => {
       reclaimUntil = 0;
       setBroker('open');

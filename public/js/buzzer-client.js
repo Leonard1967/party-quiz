@@ -2,6 +2,8 @@
 // Needs vendor/peerjs.min.js loaded as a classic script (global Peer).
 // createBuzzerClient(code, getHello) - getHello() returns the hello to (re)send on every connect, or null.
 
+import { PEER_CONFIG } from './ice.js';
+
 const HEARTBEAT_MS = 2000;
 const TIMEOUT_MS = 7000;
 
@@ -38,7 +40,7 @@ export function createBuzzerClient(code, getHello) {
 
   function connect() {
     timer = null;
-    const p = (peer = new Peer({ debug: 1 }));
+    const p = (peer = new Peer({ debug: 1, config: PEER_CONFIG }));
     p.on('open', () => {
       if (p !== peer) return;
       const c = (conn = p.connect(`partyquiz-${code}`, { reliable: true, serialization: 'json' }));
